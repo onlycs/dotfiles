@@ -1,4 +1,7 @@
 { pkgs, ... }:
+let
+  colors = import ../../colors { inherit pkgs; };
+in
 {
   gtk = {
     enable = true;
@@ -26,7 +29,7 @@
       gtk-application-prefer-dark-themes=1
     '';
 
-    gtk3.extraCss = ''@import url("noctalia.css");'';
-    gtk4.extraCss = ''@import url("noctalia.css");'';
+    gtk3.extraCss = ''@import url("${colors.gtk3}");'';
+    gtk4.extraCss = ''@import url("${colors.gtk4}");'';
   };
 }

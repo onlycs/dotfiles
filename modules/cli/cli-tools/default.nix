@@ -28,7 +28,6 @@
     gnutar
     gawk
     zstd
-    gnupg
     system-config-printer
     cups
 

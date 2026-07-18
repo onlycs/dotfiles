@@ -28,8 +28,8 @@ let
 
     # Start shell
     # "caelestia shell -d"
-    "noctalia-shell"
-    "bitwarden 2>&1 > /home/angad/bw.log & disown"
+    "wayle panel start"
+    "bitwarden & disown"
   ];
 
   execs = lib.strings.join "\n" (map (cmd: ''hl.exec_cmd("${cmd}")'') commands);

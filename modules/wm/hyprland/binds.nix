@@ -1,6 +1,6 @@
 { lib, ... }:
 let
-  ipc = "noctalia-shell ipc call";
+  ipc = "wayle";
   hyprshot = "hyprshot -m region -s";
   lua = import ./lua.nix { inherit lib; };
 
@@ -44,31 +44,43 @@ in
   ++ map (n: (bind "SUPER + ${toString n}" (dsparg "focus" (workspace n)))) keys
   ++ map (n: (bind "SUPER + ALT + ${toString n}" (dsparg "window.move" (nofollow n)))) keys
   ++ [
-    (bind "CTRL + SHIFT + Escape" (exec "${ipc} systemMonitor toggle"))
+    (bind "CTRL + SHIFT + Escape" (exec "missioncenter"))
     (bind "SUPER + T" (exec "kitty"))
     (bind "SUPER + F" (exec "zen-beta"))
     (bind "SUPER + E" (exec "nautilus"))
-    (bind "SUPER + I" (exec "${ipc} settings toggle"))
+    (bind "SUPER + I" (exec "${ipc} panel settings"))
   ]
   ++ [
-    (bind "SUPER + V" (exec "${ipc} launcher clipboard"))
+    (bind "SUPER + V" (exec "vicinae vicinae://launch/clipboard/history >> ~/help.log"))
     (bind "SUPER + C" (exec "hyprpicker -a"))
-    (bind "SUPER + Period" (exec "${ipc} launcher emoji"))
+    (bind "SUPER + Period" (exec "vicinae vicinae://launch/core/search-emojis"))
     (bind "SUPER + Print" (
       exec "${hyprshot} -o ~ -f .tmp.png; tesseract ~/.tmp.png - | wl-copy && rm ~/.tmp.png"
     ))
   ]
   ++ [
-    (bindf "SUPER + SUPER_L" (exec "${ipc} launcher toggle") "release")
-    (bindf "SUPER + L" (exec "${ipc} lockScreen lock") "lock")
-    (bindf "XF86MonBrightnessUp" (exec "${ipc} brightness increase") "lock")
-    (bindf "XF86MonBrightnessDown" (exec "${ipc} brightness decrease") "lock")
-    (bindf "XF86AudioPlay" (exec "${ipc} media playPause") "lock")
+    (bindf "SUPER + SUPER_L" (exec "vicinae toggle") "release")
+    (bindf "SUPER + L" (exec "${ipc} session lock") "lock")
+    (bindf "XF86MonBrightnessUp" (exec "brightnessctl set +5%") [
+      "lock"
+      "repeating"
+    ])
+    (bindf "XF86MonBrightnessDown" (exec "brightnessctl set 5%-") [
+      "lock"
+      "repeating"
+    ])
+    (bindf "XF86AudioPlay" (exec "${ipc} media play-pause") "lock")
     (bindf "XF86AudioNext" (exec "${ipc} media next") "lock")
     (bindf "XF86AudioPrev" (exec "${ipc} media previous") "lock")
-    (bindf "XF86AudioMute" (exec "${ipc} volume muteOutput") "lock")
-    (bindf "XF86AudioRaiseVolume" (exec "${ipc} volume increase") "lock")
-    (bindf "XF86AudioLowerVolume" (exec "${ipc} volume decrease") "lock")
+    (bindf "XF86AudioMute" (exec "${ipc} audio output-mute") "lock")
+    (bindf "XF86AudioRaiseVolume" (exec "${ipc} audio output-volume +5") [
+      "lock"
+      "repeating"
+    ])
+    (bindf "XF86AudioLowerVolume" (exec "${ipc} audio output-volume -5") [
+      "lock"
+      "repeating"
+    ])
     (bindf "Print" (exec "${hyprshot} -o ~/Pictures/Screenshots -- loupe") "lock")
   ]
   ++ [

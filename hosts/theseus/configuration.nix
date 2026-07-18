@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 {
   imports = [
     ./hardware-configuration.nix
@@ -40,6 +40,12 @@
       vulkan-headers
       vulkan-validation-layers
       mesa
+
+      libva
+      libva-vdpau-driver
+      libva-utils
+
+      libvdpau-va-gl
     ];
     enable32Bit = true;
   };
@@ -69,6 +75,11 @@
   # Firmware updates
   services.fwupd.enable = true;
 
+  programs.gnupg.agent = {
+    enable = true;
+    pinentryPackage = pkgs.pinentry-qt;
+  };
+
   # Enable CUPS to print documents
   services.avahi = {
     enable = true;
@@ -88,6 +99,7 @@
 
     extraPortals = with pkgs; [
       xdg-desktop-portal-gtk
+      inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland
     ];
 
     config = {
@@ -167,12 +179,21 @@
     remotePlay.openFirewall = true;
     dedicatedServer.openFirewall = true;
     localNetworkGameTransfers.openFirewall = true;
+    package = pkgs.steam.overrideAttrs (old: {
+      postFixup = (old.postFixup or "") + ''
+        for f in $out/share/applications/*.desktop; do
+          substituteInPlace "$f" \
+            --replace-fail "Name=Steam" "Name=Steam (native)"
+        done
+      '';
+    });
   };
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
   nixpkgs.config.permittedInsecurePackages = [
     "electron-39.8.10"
+    "electron-40.10.5"
   ];
 
   # Enable Flake Feature
@@ -195,13 +216,11 @@
 
       substituters = [
         "https://hyprland.cachix.org"
-        "https://quickshell.cachix.org"
-        "https://noctalia.cachix.org"
+        "https://vicinae.cachix.org"
       ];
       trusted-public-keys = [
         "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
-        "quickshell.cachix.org-1:vBm3s5tZThc5KDLj6zhHVCMp8wX/AZJwle9wqdi81ts="
-        "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+        "vicinae.cachix.org-1:1kDrfienkGHPYbkpNj1mWTr7Fm1+zcenzgTizIcI3oc="
       ];
     };
   };
@@ -225,6 +244,7 @@
   # Enable Docker
   virtualisation.docker.enable = true;
   virtualisation.waydroid.enable = true;
+  virtualisation.waydroid.package = pkgs.waydroid-nftables;
 
   # Remote access
   services.openssh.enable = true;
@@ -236,14 +256,6 @@
     wget
     vim
     nushell
-
-    vulkan-loader
-    vulkan-tools
-    vulkan-headers
-    vulkan-validation-layers
-    mesa
-    libva
-    libva-utils
 
     nfs-utils
     polkit_gnome

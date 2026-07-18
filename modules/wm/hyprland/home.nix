@@ -14,6 +14,7 @@ let
   group = import ./group.nix;
   input = import ./input.nix;
   rules = import ./rules.nix;
+  colors = import ../../colors { inherit pkgs; };
 in
 {
   home.packages = with pkgs; [
@@ -23,6 +24,7 @@ in
     tesseract
     hyprshot
     hyprpicker
+    brightnessctl
   ];
 
   wayland.windowManager.hyprland = {
@@ -35,7 +37,7 @@ in
 
     systemd.variables = [ "--all" ];
 
-    extraConfig = ''dofile(os.getenv("HOME") .. "/.config/hypr/noctalia/noctalia-colors.lua")'';
+    extraConfig = ''dofile("${colors.hyprland}")'';
     settings = {
       monitor = [
         {
@@ -112,5 +114,19 @@ in
     // binds
     // rules
     // animations;
+  };
+
+  services.hyprpaper = {
+    enable = true;
+
+    settings = {
+      preload = [ (toString ../../colors/wallpaper.jpg) ];
+      wallpaper = [
+        {
+          monitor = "";
+          path = toString ../../colors/wallpaper.jpg;
+        }
+      ];
+    };
   };
 }

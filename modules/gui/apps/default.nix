@@ -19,7 +19,6 @@
     # Media
     pavucontrol
     mpv
-    qbz
     crosspipe
     pwvucontrol
     loupe
@@ -51,6 +50,7 @@
 
     # code
     android-studio
+    jetbrains.idea
     vscode
     (google-antigravity.override { useFHS = false; })
     claude-code
@@ -68,6 +68,17 @@
     texlivePackages.tex-gyre
     inter
 
-    pinentry-qt
+    freelens-bin
+    lens
+
+    (pkgs.symlinkJoin {
+      name = "aptakube-x11";
+      paths = [ pkgs.aptakube ];
+      buildInputs = [ pkgs.makeWrapper ];
+      postBuild = ''
+        wrapProgram $out/bin/aptakube \
+          --set GDK_BACKEND x11
+      '';
+    })
   ];
 }

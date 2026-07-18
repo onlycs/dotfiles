@@ -36,6 +36,7 @@ in
     options parport_pc io=0x378 irq=7 dma=1
     options v4l2loopback devices=1 video_nr=10 card_label="VirtualCam" exclusive_caps=1
   '';
+  boot.kernelParams = [ "mt7921e.disable_aspm=1" ];
 
   fileSystems."/" = {
     device = "/dev/disk/by-uuid/6f96728b-d95e-4272-812e-8fb3fe79d129";
@@ -97,10 +98,5 @@ in
       };
       defaultStrategy = "agile";
     };
-  };
-
-  environment.variables = {
-    MOZ_DRM_DEVICE = "/dev/dri/renderD128";
-    VAAPI_DEVICE = "/dev/dri/renderD128";
   };
 }

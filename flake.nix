@@ -19,11 +19,6 @@
 
     hyprland.url = "github:hyprwm/Hyprland";
 
-    noctalia = {
-      url = "github:noctalia-dev/noctalia-shell";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     vscode-server.url = "github:nix-community/nixos-vscode-server";
 
     lsfg-vk-flake = {
@@ -48,9 +43,11 @@
     fast-nix-gc.url = "github:Mic92/fast-nix-gc";
 
     lanzaboote = {
-      url = "github:nix-community/lanzaboote/v1.0.0";
+      url = "github:nix-community/lanzaboote/v1.1.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    vicinae.url = "github:vicinaehq/vicinae";
   };
 
   outputs =

@@ -8,13 +8,12 @@
   home.homeDirectory = "/home/angad";
 
   imports = [
-    inputs.noctalia.homeModules.default
     ../../modules/cli/cli-tools
     ../../modules/cli/git
     ../../modules/cli/ssh
     ../../modules/cli/nushell
     ../../modules/wm/hyprland/home.nix
-    ../../modules/wm/noctalia/home.nix
+    ../../modules/wm/wayle/home.nix
     ../../modules/cli/kitty
     ../../modules/gui/apps
     ../../modules/gui/zed-editor
@@ -42,6 +41,13 @@
 
   services.gpg-agent = {
     enable = true;
+  };
+
+  xdg.desktopEntries.aptakube = {
+    name = "Aptakube";
+    exec = "env GDK_BACKEND=x11 aptakube %U";
+    terminal = false;
+    categories = [ "Development" ];
   };
 
   home.stateVersion = "26.05";

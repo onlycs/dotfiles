@@ -114,14 +114,25 @@ in
   layer_rule = [
     # "animation fade, hyprpicker"
     {
-      name = "noctalia";
+      name = "wayle";
       match = {
-        namespace = "noctalia-background-.*$";
+        namespace = "wayle-bar-.*$";
       };
 
       ignore_alpha = 0.5;
       blur = true;
       blur_popups = true;
+    }
+    {
+      name = "vicinae";
+      match = {
+        namespace = "vicinae";
+      };
+
+      ignore_alpha = 0.5;
+      blur = true;
+      blur_popups = true;
+      no_anim = true;
     }
   ];
 }

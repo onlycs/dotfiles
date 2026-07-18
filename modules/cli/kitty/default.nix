@@ -143,8 +143,7 @@ in
 
       # Material You 3 cyan/teal theme
       background = material3.background;
-      background_opacity = "0.75";
-      background_blur = 48;
+      background_opacity = "0.8";
 
       cursor = material3.primary;
       foreground = material3.onBackground;
