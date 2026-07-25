@@ -14,7 +14,9 @@ let
   group = import ./group.nix;
   input = import ./input.nix;
   rules = import ./rules.nix;
-  colors = import ../../colors { inherit pkgs; };
+  colors = import ../../colors { inherit pkgs lib; };
+
+  hyprpkgs = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system};
 in
 {
   home.packages = with pkgs; [
@@ -29,9 +31,8 @@ in
 
   wayland.windowManager.hyprland = {
     enable = true;
-    package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
-    portalPackage =
-      inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
+    package = hyprpkgs.hyprland;
+    portalPackage = hyprpkgs.xdg-desktop-portal-hyprland;
 
     xwayland.enable = true;
 

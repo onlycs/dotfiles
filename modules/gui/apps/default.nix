@@ -41,6 +41,8 @@
     gnome-disk-utility
     gnome-text-editor
     gnome-control-center
+    gpu-screen-recorder
+    gpu-screen-recorder-gtk
     gcr
 
     # File management
@@ -59,6 +61,7 @@
 
     # Internet
     qbittorrent
+    networkmanagerapplet
 
     # FRC
     choreo

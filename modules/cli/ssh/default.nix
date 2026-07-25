@@ -20,6 +20,9 @@
         ProxyJump = "launchpad";
         IdentityFile = "~/.ssh/id_ed25519";
       };
+      "Host *" = {
+        IdentityAgent = "~/.bitwarden-ssh-agent.sock";
+      };
     };
   };
 }

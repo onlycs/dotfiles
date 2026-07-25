@@ -32,6 +32,11 @@ let
     "Library"
     "Extension.*Bitwarden"
   ];
+
+  resizeTo = [
+    "1024"
+    "768"
+  ];
 in
 {
   window_rule = [
@@ -60,10 +65,7 @@ in
       };
 
       float = true;
-      size = [
-        "70%"
-        "80%"
-      ];
+      size = resizeTo;
       center = true;
     }
     {
@@ -73,10 +75,7 @@ in
       };
 
       float = true;
-      size = [
-        "70%"
-        "80%"
-      ];
+      size = resizeTo;
       center = true;
     }
     {

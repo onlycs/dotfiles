@@ -19,6 +19,7 @@
     dnsutils
     aria2
     inetutils
+    wget
 
     # Misc
     cmatrix
@@ -44,14 +45,14 @@
     usbutils
     killall
     htop
+    vim
 
     # Programming
     python3
-    nodejs
+    virtualenv
+    uv
     qmk
     qmk-udev-rules
-    uv
-    virtualenv
     kubectl
     android-tools
 

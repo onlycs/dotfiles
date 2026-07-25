@@ -28,7 +28,7 @@ let
 
     # Start shell
     # "caelestia shell -d"
-    "wayle panel start"
+    "wayle shell"
     "bitwarden & disown"
   ];
 

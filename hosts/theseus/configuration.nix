@@ -179,14 +179,16 @@
     remotePlay.openFirewall = true;
     dedicatedServer.openFirewall = true;
     localNetworkGameTransfers.openFirewall = true;
-    package = pkgs.steam.overrideAttrs (old: {
-      postFixup = (old.postFixup or "") + ''
-        for f in $out/share/applications/*.desktop; do
-          substituteInPlace "$f" \
-            --replace-fail "Name=Steam" "Name=Steam (native)"
-        done
-      '';
-    });
+    package = pkgs.steam.override {
+      steam-unwrapped = pkgs.steam-unwrapped.overrideAttrs (old: {
+        postFixup = ''
+          ${old.postFixup or ""}
+          for f in "$out"/share/applications/*.desktop; do
+            sed -i 's/^Name=Steam$/Name=Steam (Native)/' "$f"
+          done
+        '';
+      });
+    };
   };
 
   # Allow unfree packages
@@ -248,23 +250,12 @@
 
   # Remote access
   services.openssh.enable = true;
-  # networking.wg-quick.interfaces.wg0.configFile = "/home/angad/.dotfiles/angad.theseus.conf";
   services.vscode-server.enable = true;
 
   # System packages
   environment.systemPackages = with pkgs; [
-    wget
-    vim
-    nushell
-
-    nfs-utils
     polkit_gnome
     bitwarden-desktop
-
-    gpu-screen-recorder
-    gpu-screen-recorder-gtk
-
-    networkmanagerapplet
   ];
 
   environment.shells = with pkgs; [
@@ -277,6 +268,7 @@
     ui.enable = true;
   };
 
+  services.ratbagd.enable = true;
   services.logind = {
     settings = {
       Login = {

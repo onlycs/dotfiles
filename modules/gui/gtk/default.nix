@@ -1,6 +1,6 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 let
-  colors = import ../../colors { inherit pkgs; };
+  colors = import ../../colors { inherit pkgs lib; };
 in
 {
   gtk = {

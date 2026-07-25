@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 let
   pythonEnv = pkgs.python3.withPackages (ps: [ ps.jinja2 ]);
   colors = pkgs.runCommand "colors.json" { nativeBuildInputs = [ pkgs.matugen ]; } ''
@@ -10,9 +10,23 @@ let
     pkgs.runCommand (baseNameOf (toString template)) { nativeBuildInputs = [ pythonEnv ]; } ''
       python3 ${./processor.py} ${colors} ${template} $out
     '';
+
+  jsonRaw = (builtins.fromJSON (builtins.unsafeDiscardStringContext (builtins.readFile colors)));
+  flatten =
+    x:
+    if builtins.isAttrs x then
+      if (builtins.attrNames x) == [ "color" ] && builtins.isString x.color then
+        x.color
+      else
+        builtins.mapAttrs (_: flatten) x
+    else
+      x;
+
+  json = flatten jsonRaw;
 in
 {
-  json = colors;
+  pallette = json.colors;
+  strip = it: lib.strings.removePrefix "#" it;
   gtk3 = theme ./gtk3.css;
   gtk4 = theme ./gtk4.css;
   hyprland = theme ./hyprland.lua;
