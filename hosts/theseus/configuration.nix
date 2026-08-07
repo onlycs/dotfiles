@@ -14,11 +14,6 @@
   networking.hostName = "theseus";
   networking.networkmanager.enable = true;
   networking.networkmanager.dns = "systemd-resolved";
-  # networking.nameservers = [
-  #   "192.168.1.2#homelab"
-  #   "1.1.1.1#cloudflare"
-  #   "8.8.8.8#google"
-  # ];
   networking.firewall.enable = false;
   services.resolved = {
     enable = true;
@@ -26,9 +21,10 @@
   };
   networking.resolvconf.enable = false;
   systemd.services.NetworkManager-wait-online.enable = false;
+  services.automatic-timezoned.enable = true;
 
   # Time zone
-  time.timeZone = "America/New_York";
+  # time.timeZone = "America/New_York";
   i18n.defaultLocale = "en_US.UTF-8";
 
   # Enable hardware graphics acceleration

@@ -52,6 +52,7 @@ in
   ]
   ++ [
     (bind "SUPER + V" (exec "vicinae vicinae://launch/clipboard/history >> ~/help.log"))
+    (bind "SUPER + U" (exec "bash -c 'echo 122885103 | wl-copy'"))
     (bind "SUPER + C" (exec "hyprpicker -a"))
     (bind "SUPER + Period" (exec "vicinae vicinae://launch/core/search-emojis"))
     (bind "SUPER + Print" (
