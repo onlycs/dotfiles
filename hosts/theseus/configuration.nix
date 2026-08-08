@@ -5,7 +5,7 @@
   ];
 
   # Bootloader
-  boot.loader.systemd-boot.enable = true;
+  boot.loader.limine.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
   # Use stable kernel (for NVIDIA driver compatibility)
@@ -165,9 +165,7 @@
   programs.seahorse.enable = true;
   programs.dconf.enable = true;
   services.gvfs.enable = true;
-  services.udev.packages = with pkgs; [
-    gnome-settings-daemon
-  ];
+  services.udev.packages = with pkgs; [ gnome-settings-daemon ];
 
   # Enable Steam
   programs.steam = {
@@ -236,8 +234,6 @@
     automatic = true;
     dates = "weekly";
   };
-
-  boot.loader.systemd-boot.configurationLimit = 3;
 
   # Enable Docker
   virtualisation.docker.enable = true;

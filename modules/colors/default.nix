@@ -26,6 +26,8 @@ let
 in
 {
   pallette = json.colors;
+  json = colors;
+  wallpaper = ./wallpaper.jpg;
   strip = it: lib.strings.removePrefix "#" it;
   gtk3 = theme ./gtk3.css;
   gtk4 = theme ./gtk4.css;

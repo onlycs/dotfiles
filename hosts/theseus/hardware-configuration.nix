@@ -33,7 +33,7 @@ in
     "usb_storage"
     "sd_mod"
   ];
-  boot.initrd.luks.devices."cryptroot".device = "/dev/disk/by-label/sysfs";
+  boot.initrd.luks.devices."cryptroot".device = "/dev/disk/by-label/cryptfs";
   boot.initrd.luks.devices."cryptroot".allowDiscards = true;
   boot.initrd.kernelModules = [ ];
   boot.kernelModules = [
@@ -53,7 +53,7 @@ in
   fileSystems."/.snapshots" = fs "@snapshots";
 
   fileSystems."/boot" = {
-    device = "/dev/disk/by-label/efifs";
+    device = "/dev/disk/by-label/bootfs";
     fsType = "vfat";
     options = [
       "fmask=0077"

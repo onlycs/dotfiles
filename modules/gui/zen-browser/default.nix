@@ -14,11 +14,11 @@ in
   # Declaratively manage CSS files for Zen Browser
   # This will apply to all Zen Browser profiles
   home.file = {
-    ".zen/j3oc56g3.Default Profile/chrome/userContent.css" = {
+    ".zen/gr175hdc.Default Profile/chrome/userContent.css" = {
       source = colors.zen.userContent;
       force = true;
     };
-    ".zen/j3oc56g3.Default Profile/chrome/userChrome.css" = {
+    ".zen/gr175hdc.Default Profile/chrome/userChrome.css" = {
       source = colors.zen.userChrome;
       force = true;
     };

@@ -37,6 +37,15 @@ in
             show = true;
           }
         ];
+        inset-edge = 0.35;
+        inset-ends = 0.35;
+        padding-ends = 0.35;
+        module-gap = 0.35;
+        background-opacity = 85;
+        rounding = "sm";
+      };
+      wallpaper = {
+        engine-enabled = false;
       };
       modules = {
         bluetooth = {
@@ -63,19 +72,7 @@ in
         };
       };
       styling = {
-        palette = {
-          bg = "#11111b";
-          blue = "#74c7ec";
-          elevated = "#1e1e2e";
-          fg = "#cdd6f4";
-          fg-muted = "#bac2de";
-          green = "#a6e3a1";
-          primary = "#b4befe";
-          red = "#f38ba8";
-          surface = "#181825";
-          yellow = "#f9e2af";
-        };
-        scale = 1.15;
+        scale = 1;
         theme-provider = "matugen";
       };
     };
@@ -86,8 +83,16 @@ in
       source = colors.vicinae;
       force = true;
     };
+    ".cache/wayle/matugen-colors.json" = {
+      source = colors.json;
+      force = true;
+    };
     ".config/vicinae/home.json" = {
       source = ./vicinae.jsonc;
+      force = true;
+    };
+    "Pictures/Wallpapers/wallpaper.jpg" = {
+      source = colors.wallpaper;
       force = true;
     };
   };
@@ -100,7 +105,5 @@ in
     };
   };
 
-  home.packages = with pkgs; [
-    matugen
-  ];
+  home.packages = with pkgs; [ matugen ];
 }

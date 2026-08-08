@@ -74,16 +74,15 @@
             vscode-server.nixosModules.default
             lsfg-vk-flake.nixosModules.default
             fast-nix-gc.nixosModules.default
-            lanzaboote.nixosModules.lanzaboote
+            # lanzaboote.nixosModules.lanzaboote
             (
               { pkgs, lib, ... }:
               {
                 environment.systemPackages = with pkgs; [ sbctl ];
-                boot.loader.systemd-boot.enable = lib.mkForce false;
-                boot.lanzaboote = {
-                  enable = true;
-                  pkiBundle = "/var/lib/sbctl";
-                };
+                # boot.lanzaboote = {
+                #   enable = true;
+                #   pkiBundle = "/var/lib/sbctl";
+                # };
               }
             )
             (
