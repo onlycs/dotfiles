@@ -6,9 +6,8 @@
   home.packages = with pkgs; [
     # video games
     prismlauncher
-
-    # desktop
-    quickshell
+    gamemode
+    mangohud
 
     # Communication
     slack

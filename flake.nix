@@ -74,29 +74,11 @@
             vscode-server.nixosModules.default
             lsfg-vk-flake.nixosModules.default
             fast-nix-gc.nixosModules.default
-            # lanzaboote.nixosModules.lanzaboote
-            (
-              { pkgs, lib, ... }:
-              {
-                environment.systemPackages = with pkgs; [ sbctl ];
-                # boot.lanzaboote = {
-                #   enable = true;
-                #   pkiBundle = "/var/lib/sbctl";
-                # };
-              }
-            )
-            (
-              { ... }:
-              {
-                nixpkgs.overlays = [
-                  frc-nix.overlays.default
-                  antigravity-nix.overlays.default
-                  headlamp.overlays.default
-                  claude-code.overlays.default
-                ];
-              }
-            )
+            lanzaboote.nixosModules.lanzaboote
+            ./modules/system/secureboot.nix
+            ./overlays/overlays.nix
             ./hosts/theseus/configuration.nix
+            ./home/angad/user.nix
             home-manager.nixosModules.home-manager
             {
               nix.optimise.automatic = false;

@@ -66,7 +66,7 @@ in
       "lock"
       "repeating"
     ])
-    (bindf "XF86MonBrightnessDown" (exec "brightnessctl set 5%-") [
+    (bindf "XF86MonBrightnessDown" (exec "bash ${../../../assets/brightness_down.sh}") [
       "lock"
       "repeating"
     ])

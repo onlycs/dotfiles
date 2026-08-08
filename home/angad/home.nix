@@ -9,7 +9,7 @@
     ../../modules/cli/ssh
     ../../modules/cli/nushell
     ../../modules/wm/hyprland/home.nix
-    ../../modules/wm/wayle/home.nix
+    ../../modules/wm/shell/home.nix
     ../../modules/cli/kitty
     ../../modules/gui/apps
     ../../modules/gui/zed-editor

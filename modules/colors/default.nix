@@ -1,8 +1,9 @@
 { pkgs, lib, ... }:
 let
   pythonEnv = pkgs.python3.withPackages (ps: [ ps.jinja2 ]);
+  wallpaper = ../../assets/wallpaper.jpg;
   colors = pkgs.runCommand "colors.json" { nativeBuildInputs = [ pkgs.matugen ]; } ''
-    HOME=$TMPDIR matugen image ${./wallpaper.jpg} --json hex --mode dark --quiet --source-color-index 0 > $out
+    HOME=$TMPDIR matugen image ${wallpaper} --json hex --mode dark --quiet --source-color-index 0 > $out
   '';
 
   theme =
@@ -27,7 +28,7 @@ in
 {
   pallette = json.colors;
   json = colors;
-  wallpaper = ./wallpaper.jpg;
+  wallpaper = wallpaper;
   strip = it: lib.strings.removePrefix "#" it;
   gtk3 = theme ./gtk3.css;
   gtk4 = theme ./gtk4.css;

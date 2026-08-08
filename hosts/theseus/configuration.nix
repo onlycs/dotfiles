@@ -1,15 +1,22 @@
-{ pkgs, inputs, ... }:
+{
+  pkgs,
+  lib,
+  inputs,
+  ...
+}:
 {
   imports = [
     ./hardware-configuration.nix
+    ../../modules/wm/shell
   ];
 
   # Bootloader
-  boot.loader.limine.enable = true;
+  boot.loader.systemd-boot.enable = lib.mkForce false;
+  boot.loader.systemd-boot.configurationLimit = 5;
   boot.loader.efi.canTouchEfiVariables = true;
 
   # Use stable kernel (for NVIDIA driver compatibility)
-  boot.kernelPackages = pkgs.linuxPackages;
+  boot.kernelPackages = pkgs.linuxPackages_latest;
 
   networking.hostName = "theseus";
   networking.networkmanager.enable = true;
@@ -24,7 +31,6 @@
   services.automatic-timezoned.enable = true;
 
   # Time zone
-  # time.timeZone = "America/New_York";
   i18n.defaultLocale = "en_US.UTF-8";
 
   # Enable hardware graphics acceleration
@@ -140,21 +146,6 @@
 
   # Flatpak
   services.flatpak.enable = true;
-
-  # Define a user account
-  users.users.angad = {
-    isNormalUser = true;
-    description = "angad";
-    extraGroups = [
-      "networkmanager"
-      "wheel"
-      "docker"
-      "input"
-      "adbusers"
-    ];
-    shell = pkgs.nushell;
-  };
-
   programs.nix-ld.enable = true;
 
   # Gnome etc
@@ -166,6 +157,7 @@
   programs.dconf.enable = true;
   services.gvfs.enable = true;
   services.udev.packages = with pkgs; [ gnome-settings-daemon ];
+  services.accounts-daemon.enable = true;
 
   # Enable Steam
   programs.steam = {

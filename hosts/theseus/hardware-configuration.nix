@@ -33,8 +33,16 @@ in
     "usb_storage"
     "sd_mod"
   ];
-  boot.initrd.luks.devices."cryptroot".device = "/dev/disk/by-label/cryptfs";
-  boot.initrd.luks.devices."cryptroot".allowDiscards = true;
+  boot.initrd.systemd.enable = true;
+  boot.initrd.luks.devices."cryptroot" = {
+    device = "/dev/disk/by-label/cryptfs";
+    allowDiscards = true;
+    crypttabExtraOpts = [
+      "tpm2-device=auto"
+      "tpm2-pcrs=0+2+4+7"
+      "tpm2-with-pin=yes"
+    ];
+  };
   boot.initrd.kernelModules = [ ];
   boot.kernelModules = [
     "kvm-amd"
