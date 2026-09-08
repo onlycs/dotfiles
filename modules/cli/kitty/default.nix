@@ -134,7 +134,7 @@ in
       "alt+shift+r" = "set_tab_title";
     };
     settings = {
-      shell = "zsh";
+      shell = "nushell";
       font_family = "JetBrainsMono Nerd Font";
       font_size = 11;
       enable_audio_bell = true;
