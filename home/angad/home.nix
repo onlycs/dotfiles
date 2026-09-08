@@ -7,6 +7,7 @@
     ../../modules/cli/cli-tools
     ../../modules/cli/git
     ../../modules/cli/ssh
+    ../../modules/cli/zsh
     ../../modules/cli/nushell
     ../../modules/wm/hyprland/home.nix
     ../../modules/wm/shell/home.nix
@@ -20,12 +21,12 @@
 
   programs.direnv = {
     enable = true;
-    enableNushellIntegration = true;
+    enableZshIntegration = true;
     nix-direnv.enable = true;
   };
 
   home.shellAliases = {
-    rebuild = "sudo nixos-rebuild switch --flake ~/.dotfiles";
+    rebuild = "sudo nixos-rebuild switch --flake ~/.dotfiles --impure";
   };
 
   # Host-specific environment variables

@@ -1,4 +1,4 @@
-{ pkgs, lib, ... }:
+{ pkgs, ... }:
 let
   pythonEnv = pkgs.python3.withPackages (ps: [ ps.jinja2 ]);
   wallpaper = ../../assets/wallpaper.jpg;
@@ -9,7 +9,7 @@ let
   theme =
     template:
     pkgs.runCommand (baseNameOf (toString template)) { nativeBuildInputs = [ pythonEnv ]; } ''
-      python3 ${./processor.py} ${colors} ${template} $out
+      python3 ${./processor.py} ${colors} ${template} ${wallpaper} $out
     '';
 
   jsonRaw = (builtins.fromJSON (builtins.unsafeDiscardStringContext (builtins.readFile colors)));
@@ -29,7 +29,6 @@ in
   pallette = json.colors;
   json = colors;
   wallpaper = wallpaper;
-  strip = it: lib.strings.removePrefix "#" it;
   gtk3 = theme ./gtk3.css;
   gtk4 = theme ./gtk4.css;
   hyprland = theme ./hyprland.lua;
@@ -38,4 +37,5 @@ in
     userChrome = theme ./zen-userChrome.css;
     userContent = theme ./zen-userContent.css;
   };
+  gtklock = theme ./gtklock.css;
 }

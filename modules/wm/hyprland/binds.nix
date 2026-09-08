@@ -61,7 +61,7 @@ in
   ]
   ++ [
     (bindf "SUPER + SUPER_L" (exec "vicinae toggle") "release")
-    (bindf "SUPER + L" (exec "${ipc} session lock") "lock")
+    (bindf "SUPER + L" (exec "gtklock") "lock")
     (bindf "XF86MonBrightnessUp" (exec "brightnessctl set +5%") [
       "lock"
       "repeating"

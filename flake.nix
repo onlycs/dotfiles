@@ -3,65 +3,87 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nixos-hardware.url = "github:NixOS/nixos-hardware";
 
-    home-manager = {
-      url = "github:nix-community/home-manager";
+    nixos-hardware = {
+      url = "github:NixOS/nixos-hardware";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    flake-utils.url = "github:numtide/flake-utils";
-
-    zen-browser = {
-      url = "github:0xc000022070/zen-browser-flake/beta";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
+    # cachix
     hyprland.url = "github:hyprwm/Hyprland";
-
-    vscode-server.url = "github:nix-community/nixos-vscode-server";
-
-    lsfg-vk-flake = {
-      url = "github:pabloaul/lsfg-vk-flake/main";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    frc-nix.url = "github:frc4451/frc-nix";
+    vicinae.url = "github:vicinaehq/vicinae";
 
     antigravity-nix = {
       url = "github:jacopone/antigravity-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    headlamp.url = "github:jpowersdev/headlamp-nix";
-
     claude-code = {
       url = "github:sadjow/claude-code-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    fast-nix-gc.url = "github:Mic92/fast-nix-gc";
-
+    claude-desktop = {
+      url = "github:patrickjaja/claude-desktop-extra";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    codex-desktop-linux = {
+      url = "github:ilysenko/codex-desktop-linux";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    fast-nix-gc = {
+      url = "github:Mic92/fast-nix-gc";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    frc-nix = {
+      url = "github:frc4451/frc-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    gtklock-plugin-parallel-auth = {
+      url = "git+https://codeberg.org/tendulkar/gtklock-plugin-parallel-auth";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    headlamp = {
+      url = "github:jpowersdev/headlamp-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    helium = {
+      url = "github:AlvaroParker/helium-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    home-manager = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     lanzaboote = {
       url = "github:nix-community/lanzaboote/v1.1.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    vicinae.url = "github:vicinaehq/vicinae";
+    lsfg-vk-flake = {
+      url = "github:pabloaul/lsfg-vk-flake/main";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    qbz = {
+      url = "github:vicrodh/qbz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    solaar = {
+      url = "github:Svenum/Solaar-Flake/main";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    zen-browser = {
+      url = "github:0xc000022070/zen-browser-flake/beta";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
     inputs@{
       nixpkgs,
       home-manager,
-      vscode-server,
       lsfg-vk-flake,
-      frc-nix,
-      antigravity-nix,
-      claude-code,
-      headlamp,
       fast-nix-gc,
       lanzaboote,
+      solaar,
+      codex-desktop-linux,
       ...
     }:
     {
@@ -71,10 +93,11 @@
           specialArgs = { inherit inputs; };
           modules = [
             inputs.nixos-hardware.nixosModules.framework-16-7040-amd
-            vscode-server.nixosModules.default
             lsfg-vk-flake.nixosModules.default
             fast-nix-gc.nixosModules.default
             lanzaboote.nixosModules.lanzaboote
+            codex-desktop-linux.nixosModules.default
+            solaar.nixosModules.default
             ./modules/system/secureboot.nix
             ./overlays/overlays.nix
             ./hosts/theseus/configuration.nix

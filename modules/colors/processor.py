@@ -11,7 +11,7 @@ from jinja2 import Environment, StrictUndefined, TemplateError
 
 def hex_to_hls(hex_color):
     h = hex_color.lstrip("#")
-    r, g, b = (int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+    r, g, b = (int(h[i : i + 2], 16) / 255 for i in (0, 2, 4))
     return colorsys.rgb_to_hls(r, g, b)
 
 
@@ -53,8 +53,10 @@ def resolve_role(matugen_data, role, mode):
     return None
 
 
-def build_context(matugen_data, mode):
+def build_context(matugen_data, mode, image):
     context = {"mode": mode}
+    if image is not None:
+        context["wallpaper"] = image
     for role in matugen_data.get("colors", {}):
         value = resolve_role(matugen_data, role, mode)
         if value is not None:
@@ -68,7 +70,10 @@ def main():
     )
     parser.add_argument("colors", type=Path, help="Path to matugen colors.json")
     parser.add_argument("template", type=Path, help="Path to the template file")
-    parser.add_argument("output", type=Path, help="Path to write the rendered output to")
+    parser.add_argument("image", type=Path, help="Path to image")
+    parser.add_argument(
+        "output", type=Path, help="Path to write the rendered output to"
+    )
     args = parser.parse_args()
 
     try:
@@ -92,7 +97,7 @@ def main():
 
     try:
         template = env.from_string(template_text)
-        output = template.render(**build_context(matugen_data, mode))
+        output = template.render(**build_context(matugen_data, mode, args.image))
     except TemplateError as e:
         sys.exit(f"error rendering template: {e}")
 

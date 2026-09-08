@@ -6,4 +6,4 @@ result-*
 .direnv
 
 # wireguard
-angad.theseus.conf
+assets/wghome.conf

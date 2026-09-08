@@ -3,7 +3,6 @@
 {
   home.packages = with pkgs; [
     zed-editor
-    nerd-fonts.jetbrains-mono
   ];
 
   programs.zed-editor = {

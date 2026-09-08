@@ -51,9 +51,13 @@
     python3
     virtualenv
     uv
+    ollama-vulkan
+    libnotify
     qmk
     qmk-udev-rules
     kubectl
+    kubernetes-helm
+    argocd
     android-tools
 
     # framework
@@ -62,5 +66,7 @@
     fw-ectool
 
     sbctl
+
+    graphviz
   ];
 }

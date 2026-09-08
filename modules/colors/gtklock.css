@@ -1,0 +1,25 @@
+window {
+  background-image: url("{{ wallpaper }}");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-color: black;
+}
+
+#body-grid, #user-box, #time-box {
+  background-color: {{ surface_container_low }};
+  padding: 2.5rem;
+  border-radius: 6px;
+}
+
+#user-image {
+  margin-bottom: 18px;
+}
+
+#body-grid {
+  margin-bottom: 100px;
+}
+
+* {
+  font-family: "Inter Display Light";
+}

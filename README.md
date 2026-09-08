@@ -7,7 +7,7 @@ Personal NixOS system configuration, managed as a flake with [home-manager](http
 - **OS**: NixOS (flake-based, `nixos-unstable`)
 - **Host**: `theseus` — a Framework 16 (AMD)
 - **Window manager**: [Hyprland](https://hyprland.org/), with [wayle](https://github.com/wayle-project) as the bar/shell
-- **Shell**: [nushell](https://www.nushell.sh/)
+- **Shell**: zsh
 - **Terminal**: [kitty](https://sw.kovidgoyal.net/kitty/)
 - **Editor**: [Zed](https://zed.dev/)
 - **Browser**: [Zen](https://zen-browser.app/)
@@ -27,7 +27,7 @@ Personal NixOS system configuration, managed as a flake with [home-manager](http
 │   └── angad/
 │       └── home.nix           # Home-manager entry point
 ├── modules/
-│   ├── cli/                   # git, kitty, nushell, ssh, cli-tools
+│   ├── cli/                   # git, kitty, zsh, ssh, cli-tools
 │   ├── gui/                   # apps, gtk, zed-editor, zen-browser
 │   ├── wm/                    # hyprland, wayle, easyeffects
 │   └── colors/                # matugen-based theme generator + templates

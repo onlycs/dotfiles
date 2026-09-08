@@ -48,7 +48,7 @@
       left-click = "dropdown:media";
     };
     clock = {
-      format = "%l:%M %p";
+      format = "%-l:%M %p";
     };
     media = {
       label-max-length = 24;

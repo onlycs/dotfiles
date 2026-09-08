@@ -1,5 +1,6 @@
 {
   pkgs,
+  inputs,
   ...
 }:
 {
@@ -14,6 +15,7 @@
     signal-desktop
     gnome-contacts
     thunderbird-bin
+    inputs.helium.packages.${system}.default
 
     # Media
     pavucontrol
@@ -23,6 +25,7 @@
     loupe
     ffmpeg
     wf-recorder
+    inputs.qbz.packages.${pkgs.system}.default
 
     # Graphics & Design
     gimp
@@ -55,6 +58,7 @@
     vscode
     (google-antigravity.override { useFHS = false; })
     claude-code
+    codex
     godot
     winboat
 
@@ -65,10 +69,6 @@
     # FRC
     choreo
     elastic-dashboard
-
-    # font
-    texlivePackages.tex-gyre
-    inter
 
     freelens-bin
     lens

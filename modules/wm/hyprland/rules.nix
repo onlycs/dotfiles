@@ -14,15 +14,15 @@ let
     (escdot "com.saivert.pwvucontrol")
   ];
 
-  floatResize = regexconcat [
+  resizeClass = regexconcat [
     (escdot "org.gnome.Settings")
     (escdot "org.pulseaudio.pavucontrol")
     (escdot "com.saivert.pwvucontrol")
     (escdot "org.gnome.Loupe")
-    "Bitwarden"
+    "bitwarden"
   ];
 
-  titleResize = regexconcat [
+  resizeTitle = regexconcat [
     "Select( a)? File(s)?"
     "Open( a)? File(s)?"
     "File (Operation|Upload)( Progress)?"
@@ -31,6 +31,12 @@ let
     "Save As"
     "Library"
     "Extension.*Bitwarden"
+  ];
+
+  resizeThunderbird = regexconcat [
+    "Write:.*"
+    "Edit .*"
+    "New Event:.*"
   ];
 
   resizeTo = [
@@ -61,7 +67,7 @@ in
     {
       name = "resize";
       match = {
-        class = floatResize;
+        class = resizeClass;
       };
 
       float = true;
@@ -71,7 +77,18 @@ in
     {
       name = "dialogs";
       match = {
-        title = titleResize;
+        title = resizeTitle;
+      };
+
+      float = true;
+      size = resizeTo;
+      center = true;
+    }
+    {
+      name = "thunderbird";
+      match = {
+        title = resizeThunderbird;
+        class = "thunderbird";
       };
 
       float = true;

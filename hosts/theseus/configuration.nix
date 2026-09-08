@@ -4,6 +4,10 @@
   inputs,
   ...
 }:
+let
+  wghome = fromTOML (builtins.readFile /home/angad/.dotfiles/assets/wghome.conf);
+  nmdel = it: "${builtins.replaceStrings [ ", " "," ] [ ";" ";" ] it};";
+in
 {
   imports = [
     ./hardware-configuration.nix
@@ -19,8 +23,43 @@
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
   networking.hostName = "theseus";
-  networking.networkmanager.enable = true;
-  networking.networkmanager.dns = "systemd-resolved";
+  networking.networkmanager = {
+    enable = true;
+    dns = "systemd-resolved";
+
+    ethernet.macAddress = "preserve";
+    wifi.macAddress = "random";
+
+    ensureProfiles.profiles.wghome = {
+      connection = {
+        id = "wghome";
+        type = "wireguard";
+        interface-name = "wghome";
+        autoconnect = false;
+      };
+
+      wireguard = {
+        private-key = wghome.Interface.PrivateKey;
+      };
+
+      "wireguard-peer.${wghome.Peer.PublicKey}" = {
+        preshared-key = wghome.Peer.PresharedKey;
+        preshared-key-flags = 0;
+        endpoint = wghome.Peer.Endpoint;
+        allowed-ips = nmdel wghome.Peer.AllowedIPs;
+        persistent-keepalive = wghome.Peer.PersistentKeepalive;
+      };
+
+      ipv4 = {
+        method = "manual";
+        address1 = wghome.Interface.Address;
+        dns = nmdel wghome.Interface.DNS;
+      };
+
+      ipv6.method = "disabled";
+    };
+  };
+
   networking.firewall.enable = false;
   services.resolved = {
     enable = true;
@@ -147,6 +186,7 @@
   # Flatpak
   services.flatpak.enable = true;
   programs.nix-ld.enable = true;
+  programs.zsh.enable = true;
 
   # Gnome etc
   services.gnome.gnome-keyring.enable = true;
@@ -158,6 +198,8 @@
   services.gvfs.enable = true;
   services.udev.packages = with pkgs; [ gnome-settings-daemon ];
   services.accounts-daemon.enable = true;
+
+  programs.codexDesktopLinux.enable = true;
 
   # Enable Steam
   programs.steam = {
@@ -184,9 +226,9 @@
     "electron-40.10.5"
   ];
 
-  # Enable Flake Feature
   nix = {
     settings = {
+      # Enable Flake Feature
       experimental-features = [
         "nix-command"
         "flakes"
@@ -205,10 +247,12 @@
       substituters = [
         "https://hyprland.cachix.org"
         "https://vicinae.cachix.org"
+        "https://lanzaboote.cachix.org"
       ];
       trusted-public-keys = [
         "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
         "vicinae.cachix.org-1:1kDrfienkGHPYbkpNj1mWTr7Fm1+zcenzgTizIcI3oc="
+        "lanzaboote.cachix.org-1:Nt9//zGmqkg1k5iu+B3bkj3OmHKjSw9pvf3faffLLNk="
       ];
     };
   };
@@ -232,25 +276,43 @@
   virtualisation.waydroid.enable = true;
   virtualisation.waydroid.package = pkgs.waydroid-nftables;
 
+  # Local multimodal inference for the Workada review agent.
+  services.ollama = {
+    enable = true;
+    package = pkgs.ollama-vulkan;
+    host = "127.0.0.1";
+    port = 11434;
+    loadModels = [ "qwen3-vl:8b-instruct-q4_K_M" ];
+    environmentVariables = {
+      OLLAMA_FLASH_ATTENTION = "1";
+      OLLAMA_IGPU_ENABLE = "1";
+      OLLAMA_KV_CACHE_TYPE = "q8_0";
+      OLLAMA_CONTEXT_LENGTH = "32768";
+      OLLAMA_KEEP_ALIVE = "20m";
+      GGML_VK_VISIBLE_DEVICES = "0";
+    };
+  };
+
   # Remote access
   services.openssh.enable = true;
-  services.vscode-server.enable = true;
 
   # System packages
   environment.systemPackages = with pkgs; [
     polkit_gnome
     bitwarden-desktop
+    inputs.claude-desktop.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
   environment.shells = with pkgs; [
     bashInteractive
-    nushell
+    zsh
   ];
 
   services.lsfg-vk = {
     enable = true;
     ui.enable = true;
   };
+  services.solaar.enable = true;
 
   services.ratbagd.enable = true;
   services.logind = {
@@ -273,6 +335,39 @@
   };
 
   security.polkit.enable = true;
+
+  fonts = {
+    packages = with pkgs; [
+      nerd-fonts.jetbrains-mono
+      inter
+      noto-fonts
+      noto-fonts-cjk-sans
+      noto-fonts-color-emoji
+    ];
+
+    fontconfig = {
+      enable = true;
+
+      defaultFonts = {
+        # sansSerif = [
+        #   "Inter Display"
+        #   "Noto Sans"
+        #   "Noto Sans CJK SC"
+        # ];
+
+        # serif = [
+        #   "Noto Serif"
+        #   "Noto Serif CJK SC"
+        # ];
+
+        monospace = [
+          "JetBrainsMono Nerd Font"
+        ];
+
+        # emoji = [ "Noto Color Emoji" ];
+      };
+    };
+  };
 
   system.stateVersion = "25.11";
 }

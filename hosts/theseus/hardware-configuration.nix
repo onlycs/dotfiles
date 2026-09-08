@@ -39,7 +39,7 @@ in
     allowDiscards = true;
     crypttabExtraOpts = [
       "tpm2-device=auto"
-      "tpm2-pcrs=0+2+4+7"
+      "tpm2-pcrs=0+2+7"
       "tpm2-with-pin=yes"
     ];
   };

@@ -1,11 +1,10 @@
 {
   pkgs,
   inputs,
-  lib,
   ...
 }:
 let
-  colors = import ../../colors { inherit pkgs lib; };
+  colors = import ../../colors { inherit pkgs; };
 in
 {
   imports = [ inputs.zen-browser.homeModules.beta ];

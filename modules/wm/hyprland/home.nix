@@ -14,7 +14,7 @@ let
   group = import ./group.nix;
   input = import ./input.nix;
   rules = import ./rules.nix;
-  colors = import ../../colors { inherit pkgs lib; };
+  colors = import ../../colors { inherit pkgs; };
 
   hyprpkgs = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system};
 in
@@ -121,11 +121,35 @@ in
     enable = true;
 
     settings = {
-      preload = [ (toString ../../colors/wallpaper.jpg) ];
+      preload = [ (toString colors.wallpaper) ];
       wallpaper = [
         {
           monitor = "";
-          path = toString ../../colors/wallpaper.jpg;
+          path = toString colors.wallpaper;
+        }
+      ];
+    };
+  };
+
+  services.hypridle = {
+    enable = true;
+    settings = {
+      general = {
+        lock_cmd = "pidof gtklock || gtklock";
+        unlock_cmd = "pkill -SIGUSR1 gtklock";
+        before_sleep_cmd = "loginctl lock-session";
+        after_sleep_cmd = "hyprctl dispatch dpms on";
+        ignore_dbus_inhibit = false;
+      };
+      listener = [
+        {
+          timeout = 300;
+          on-timeout = "loginctl lock-session";
+        }
+        {
+          timeout = 330;
+          on-timeout = "hyprctl dispatch dpms off";
+          on-resume = "hyprctl dispatch dpms on";
         }
       ];
     };
