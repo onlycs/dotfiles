@@ -17,7 +17,7 @@ in
       "input"
       "adbusers"
     ];
-    shell = pkgs.zsh;
+    shell = pkgs.nushell;
   };
   system.activationScripts.setUserFace = ''
     mkdir -p /var/lib/AccountsService/icons

@@ -186,7 +186,6 @@ in
   # Flatpak
   services.flatpak.enable = true;
   programs.nix-ld.enable = true;
-  programs.zsh.enable = true;
 
   # Gnome etc
   services.gnome.gnome-keyring.enable = true;
