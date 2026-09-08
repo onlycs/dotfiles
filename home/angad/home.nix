@@ -9,8 +9,9 @@
     ../../modules/cli/ssh
     ../../modules/cli/zsh
     ../../modules/cli/nushell
-    ../../modules/wm/hyprland/home.nix
-    ../../modules/wm/shell/home.nix
+    # ../../modules/wm/hyprland/home.nix
+    # ../../modules/wm/shell/home.nix
+    ../../modules/wm/plasma6/home.nix
     ../../modules/cli/kitty
     ../../modules/gui/apps
     ../../modules/gui/zed-editor
@@ -34,7 +35,7 @@
     EDITOR = "vim";
   };
 
-  home.packages = with pkgs; [ gcr ];
+  # home.packages = with pkgs; [ gcr ];
 
   services.gpg-agent = {
     enable = true;

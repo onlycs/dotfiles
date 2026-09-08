@@ -11,7 +11,6 @@ in
 {
   imports = [
     ./hardware-configuration.nix
-    ../../modules/wm/shell
   ];
 
   # Bootloader
@@ -112,6 +111,8 @@ in
 
   # Enable the X11 windowing system
   services.xserver.enable = false;
+  services.desktopManager.plasma6.enable = true;
+  services.displayManager.sddm.enable = true;
 
   # Firmware updates
   services.fwupd.enable = true;
@@ -311,7 +312,7 @@ in
     enable = true;
     ui.enable = true;
   };
-  services.solaar.enable = true;
+  # programs.solaar.enable = true;
 
   services.ratbagd.enable = true;
   services.logind = {

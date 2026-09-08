@@ -37,10 +37,6 @@
       url = "github:frc4451/frc-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    gtklock-plugin-parallel-auth = {
-      url = "git+https://codeberg.org/tendulkar/gtklock-plugin-parallel-auth";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     headlamp = {
       url = "github:jpowersdev/headlamp-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -61,10 +57,15 @@
       url = "github:pabloaul/lsfg-vk-flake/main";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    qbz = {
-      url = "github:vicrodh/qbz";
+    plasma-manager = {
+      url = "github:nix-community/plasma-manager";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
     };
+    # qbz = {
+    #   url = "github:vicrodh/qbz";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
     solaar = {
       url = "github:Svenum/Solaar-Flake/main";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -97,7 +98,7 @@
             fast-nix-gc.nixosModules.default
             lanzaboote.nixosModules.lanzaboote
             codex-desktop-linux.nixosModules.default
-            solaar.nixosModules.default
+            # solaar.nixosModules.default
             ./modules/system/secureboot.nix
             ./overlays/overlays.nix
             ./hosts/theseus/configuration.nix
@@ -108,6 +109,9 @@
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
               home-manager.extraSpecialArgs = { inherit inputs; };
+              home-manager.sharedModules = [
+                inputs.plasma-manager.homeModules.plasma-manager
+              ];
               home-manager.users.angad = import ./home/angad/home.nix;
             }
           ];

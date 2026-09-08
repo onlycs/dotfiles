@@ -1,4 +1,4 @@
-{ pkgs, lib, ... }:
+{ pkgs, ... }:
 let
   colors = import ../../colors { inherit pkgs; };
 in

@@ -30,6 +30,11 @@ def filter_hue(color, degrees):
     return hls_to_hex(degrees / 360, l, s)
 
 
+def filter_rgb(color):
+    h = color.lstrip("#")
+    return ",".join(str(int(h[i : i + 2], 16)) for i in (0, 2, 4))
+
+
 def filter_alpha(color, amount):
     byte = max(0, min(255, round(float(amount) * 255)))
     return "#%02x" % byte + color.lstrip("#")
@@ -94,6 +99,7 @@ def main():
     env.filters["hue"] = filter_hue
     env.filters["alpha"] = filter_alpha
     env.filters["strip"] = filter_strip
+    env.filters["rgb"] = filter_rgb
 
     try:
         template = env.from_string(template_text)

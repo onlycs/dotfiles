@@ -5,7 +5,7 @@
 }:
 {
   home.packages = with pkgs; [
-    # video games
+    # Video games
     prismlauncher
     gamemode
     mangohud
@@ -13,19 +13,15 @@
     # Communication
     slack
     signal-desktop
-    gnome-contacts
     thunderbird-bin
-    inputs.helium.packages.${system}.default
+    inputs.helium.packages.${pkgs.stdenv.hostPlatform.system}.default
 
     # Media
-    pavucontrol
     mpv
     crosspipe
-    pwvucontrol
-    loupe
     ffmpeg
     wf-recorder
-    inputs.qbz.packages.${pkgs.system}.default
+    # inputs.qbz.packages.${pkgs.system}.default
 
     # Graphics & Design
     gimp
@@ -36,23 +32,17 @@
     # Productivity
     libreoffice
     obsidian
-    gnome-calculator
+    kdePackages.kcalc
 
     # System utilities
-    mission-center
-    gnome-disk-utility
-    gnome-text-editor
-    gnome-control-center
+    kdePackages.partitionmanager
     gpu-screen-recorder
     gpu-screen-recorder-gtk
-    gcr
 
     # File management
-    nautilus
-    nautilus-open-any-terminal
-    sushi
+    kdePackages.kio-extras
 
-    # code
+    # Code
     android-studio
     jetbrains.idea
     vscode
@@ -64,23 +54,5 @@
 
     # Internet
     qbittorrent
-    networkmanagerapplet
-
-    # FRC
-    choreo
-    elastic-dashboard
-
-    freelens-bin
-    lens
-
-    (pkgs.symlinkJoin {
-      name = "aptakube-x11";
-      paths = [ pkgs.aptakube ];
-      buildInputs = [ pkgs.makeWrapper ];
-      postBuild = ''
-        wrapProgram $out/bin/aptakube \
-          --set GDK_BACKEND x11
-      '';
-    })
   ];
 }
