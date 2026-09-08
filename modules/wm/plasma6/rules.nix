@@ -55,15 +55,15 @@ in
   programs.plasma = {
     configFile.kwinrc.Windows.Placement = "Centered";
 
-    configFile.kwinrc."Script-polonium" = {
-      RawRegex = true;
-      IgnoreWindowClasses = "krunner, yakuake, kded, polkit, plasmashell, xwaylandvideobridge";
-      UntileWindowClasses = h.csv (floatClasses ++ resizeClasses);
-      UntileWindowCaptions = h.csv [
-        resizeTitle
-        resizeThunderbird
-      ];
-    };
+    # configFile.kwinrc."Script-polonium" = {
+    #   RawRegex = true;
+    #   IgnoreWindowClasses = "krunner, yakuake, kded, polkit, plasmashell, xwaylandvideobridge";
+    #   UntileWindowClasses = h.csv (floatClasses ++ resizeClasses);
+    #   UntileWindowCaptions = h.csv [
+    #     resizeTitle
+    #     resizeThunderbird
+    #   ];
+    # };
 
     window-rules = [
       (resizeRule "1024x768 utility apps" {

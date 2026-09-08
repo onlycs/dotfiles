@@ -17,8 +17,8 @@ in
         "Window On All Desktops" = "Meta+P";
         "Window Fullscreen" = "Meta+G";
         "Window Close" = "Meta+Q";
-
-        PoloniumRetileWindow = "Meta+W";
+        "KrohnkiteToggleFloat" = "Meta+W";
+        "KrohnkiteSpiralLayout" = "Meta+Shift+S";
 
         Overview = [ ];
         "Grid View" = [ ];
@@ -46,8 +46,8 @@ in
 
     configFile.kwinrc.MouseBindings = {
       CommandAllKey = "Meta";
-      CommandAll1 = "Activate, raise and move";
-      CommandAll3 = "Activate, raise and resize";
+      CommandAll1 = "Move";
+      CommandAll3 = "Resize";
     };
   };
 }

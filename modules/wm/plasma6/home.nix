@@ -27,6 +27,7 @@ in
     kdePackages.spectacle
     kdePackages.plasma-systemmonitor
     kdePackages.kwalletmanager
+    kdePackages.krohnkite
   ];
 
   programs.plasma = {
@@ -51,37 +52,8 @@ in
       tiling.padding = variables.gaps;
     };
 
-    # configFile.kwinrc."Script-polonium" = {
-    #   RebuildDelay = 10;
-    #   TileResizeAmount = 10;
-    #   DefaultEngine = 0;
-    #   BTreeInsertionStyle = 1;
-    #   BTreeInsertInActive = true;
-    #   BTreeSwapInsertSide = false;
-    #   BTreeRotateLayout = false;
-    #   Borders = 4;
-    #   TiledWindowsBelow = true;
-    #   WindowDragPolicy = 1;
-    #   DragRetilePoint = 0;
-    #   TilePopups = false;
-    # };
-
-    kwin.scripts.polonium = {
-      enable = true;
-
-      settings = {
-        borderVisibility = "borderAll";
-
-        layout = {
-          engine = "binaryTree";
-          insertionPoint = "activeWindow";
-          rotate = false;
-        };
-
-        maximizeSingleWindow = false;
-        tilePopups = false;
-        saveOnTileEdit = true;
-      };
+    configFile.kwinrc = {
+      Plugins.krohnkiteEnabled = true;
     };
 
     kscreenlocker = {
