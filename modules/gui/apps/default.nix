@@ -45,7 +45,7 @@
     gnome-control-center
     gpu-screen-recorder
     gpu-screen-recorder-gtk
-    gcr
+    # gcr
 
     # File management
     nautilus
@@ -58,7 +58,7 @@
     vscode
     (google-antigravity.override { useFHS = false; })
     claude-code
-    codex
+    inputs.nixos-chatgpt.packages.${system}.default
     godot
     winboat
 

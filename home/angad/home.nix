@@ -27,7 +27,7 @@
   };
 
   home.shellAliases = {
-    rebuild = "sudo nixos-rebuild switch --flake ~/.dotfiles --impure";
+    rebuild = "sudo SSH_AUTH_SOCK='/home/angad/.bitwarden-ssh-agent.sock' nixos-rebuild switch --flake ~/.dotfiles --impure";
   };
 
   # Host-specific environment variables
@@ -35,7 +35,7 @@
     EDITOR = "vim";
   };
 
-  home.packages = with pkgs; [ gcr ];
+  # home.packages = with pkgs; [ gcr ];
 
   services.gpg-agent = {
     enable = true;

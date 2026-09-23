@@ -5,7 +5,14 @@
   ...
 }:
 let
-  wghome = fromTOML (builtins.readFile /home/angad/.dotfiles/assets/wghome.conf);
+  regexReplace =
+    regex: replacement: str:
+    builtins.concatStringsSep "" (
+      map (part: if builtins.isList part then replacement part else part) (builtins.split regex str)
+    );
+
+  wghomeIni = builtins.readFile /home/angad/.dotfiles/assets/wghome.conf;
+  wghome = fromTOML (regexReplace "= ([^\n]*)" (m: ''= "${builtins.elemAt m 0}"'') wghomeIni);
   nmdel = it: "${builtins.replaceStrings [ ", " "," ] [ ";" ";" ] it};";
 in
 {
@@ -198,8 +205,6 @@ in
   services.udev.packages = with pkgs; [ gnome-settings-daemon ];
   services.accounts-daemon.enable = true;
 
-  programs.codexDesktopLinux.enable = true;
-
   # Enable Steam
   programs.steam = {
     enable = true;
@@ -276,19 +281,34 @@ in
   virtualisation.waydroid.package = pkgs.waydroid-nftables;
 
   # Local multimodal inference for the Workada review agent.
+  #
+  # ROCm on the discrete 7700S (Navi 33, gfx1102). This ran on Vulkan against
+  # the integrated 780M until 2026-09-13, because `GGML_VK_VISIBLE_DEVICES = 0`
+  # pinned Vulkan device 0 and device 0 enumerated as the iGPU -- the dGPU was
+  # not in ollama's inference device list at all. Measured there: 1,317 prompt
+  # tokens took 11.6 s of prefill, about 113 tokens/second, and the navigator
+  # sends a full-page screenshot several times that size. Prompt processing is
+  # the whole of this workload's latency, so it was running the one thing that
+  # matters on the slowest device in the machine.
   services.ollama = {
     enable = true;
-    package = pkgs.ollama-vulkan;
+    package = pkgs.ollama-rocm;
     host = "127.0.0.1";
     port = 11434;
     loadModels = [ "qwen3-vl:8b-instruct-q4_K_M" ];
     environmentVariables = {
       OLLAMA_FLASH_ATTENTION = "1";
-      OLLAMA_IGPU_ENABLE = "1";
+      # The 7700S is never unplugged, so the 780M is only ever a slower answer
+      # to the same question. Shutting it out also keeps a single global
+      # HSA_OVERRIDE_GFX_VERSION from being applied to a gfx1103 part it was
+      # not chosen for.
+      OLLAMA_IGPU_ENABLE = "0";
       OLLAMA_KV_CACHE_TYPE = "q8_0";
       OLLAMA_CONTEXT_LENGTH = "32768";
-      OLLAMA_KEEP_ALIVE = "20m";
-      GGML_VK_VISIBLE_DEVICES = "0";
+      # The model is 6.14 GB and a cold load measured 9.5 s. That is paid on
+      # the first navigation after any lull, where it reads as a slow model
+      # rather than as loading.
+      OLLAMA_KEEP_ALIVE = "-1";
     };
   };
 
@@ -300,6 +320,8 @@ in
     polkit_gnome
     bitwarden-desktop
     inputs.claude-desktop.packages.${pkgs.stdenv.hostPlatform.system}.default
+    glib
+    libmtp
   ];
 
   environment.shells = with pkgs; [
@@ -312,7 +334,7 @@ in
     enable = true;
     ui.enable = true;
   };
-  services.solaar.enable = true;
+  # services.solaar.enable = true;
 
   services.ratbagd.enable = true;
   services.logind = {

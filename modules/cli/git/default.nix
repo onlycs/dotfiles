@@ -20,5 +20,9 @@
         email = "angad@angad.page";
       };
     };
+
+    extraConfig = {
+      url."git@codeberg.org:".insteadOf = "https://codeberg.org/";
+    };
   };
 }

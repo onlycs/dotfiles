@@ -25,8 +25,8 @@
       url = "github:patrickjaja/claude-desktop-extra";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    codex-desktop-linux = {
-      url = "github:ilysenko/codex-desktop-linux";
+    nixos-chatgpt = {
+      url = "github:csoftware-arigpt/nixos-chatgpt";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     fast-nix-gc = {
@@ -61,12 +61,13 @@
       url = "github:pabloaul/lsfg-vk-flake/main";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    qbz = {
-      url = "github:vicrodh/qbz";
+    openlogi = {
+      url = "github:AprilNEA/OpenLogi";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    solaar = {
-      url = "github:Svenum/Solaar-Flake/main";
+    # a private mirror of the defunct https://github.com/vicrodh/qbz because no better option exists
+    qbz = {
+      url = "git+ssh://git@codeberg.org/tendulkar/qbz.git";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     zen-browser = {
@@ -82,8 +83,7 @@
       lsfg-vk-flake,
       fast-nix-gc,
       lanzaboote,
-      solaar,
-      codex-desktop-linux,
+      openlogi,
       ...
     }:
     {
@@ -96,8 +96,7 @@
             lsfg-vk-flake.nixosModules.default
             fast-nix-gc.nixosModules.default
             lanzaboote.nixosModules.lanzaboote
-            codex-desktop-linux.nixosModules.default
-            solaar.nixosModules.default
+            { programs.solaar.enable = true; }
             ./modules/system/secureboot.nix
             ./overlays/overlays.nix
             ./hosts/theseus/configuration.nix

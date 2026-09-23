@@ -16,6 +16,7 @@ in
       "docker"
       "input"
       "adbusers"
+      "dialout"
     ];
     shell = pkgs.nushell;
   };
