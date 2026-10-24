@@ -47,6 +47,14 @@ in
 {
   window_rule = [
     {
+      # Proton's SteamAppId=altium identifies all Altium windows and dialogs.
+      name = "altium";
+      match.class = "^steam_app_altium$";
+      float = true;
+      # Wine repeatedly requests activation, which otherwise steals focus.
+      focus_on_activate = false;
+    }
+    {
       name = "center-floating";
       match = {
         float = true;

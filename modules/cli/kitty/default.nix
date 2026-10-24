@@ -138,6 +138,8 @@ in
       font_family = "JetBrainsMono Nerd Font";
       font_size = 11;
       enable_audio_bell = true;
+      # Hyprland owns window sizing; do not restore Kitty's last maximized state.
+      remember_window_size = false;
 
       # Material you based on my wallpaper
 

@@ -21,7 +21,7 @@
       };
     };
 
-    extraConfig = {
+    settings = {
       url."git@codeberg.org:".insteadOf = "https://codeberg.org/";
     };
   };

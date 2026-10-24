@@ -26,9 +26,6 @@ in
   boot.loader.systemd-boot.configurationLimit = 5;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  # Use stable kernel (for NVIDIA driver compatibility)
-  boot.kernelPackages = pkgs.linuxPackages_latest;
-
   networking.hostName = "theseus";
   networking.networkmanager = {
     enable = true;
@@ -61,6 +58,7 @@ in
         method = "manual";
         address1 = wghome.Interface.Address;
         dns = nmdel wghome.Interface.DNS;
+        dns-search = "~cluster.local,~home";
       };
 
       ipv6.method = "disabled";
@@ -75,6 +73,8 @@ in
   networking.resolvconf.enable = false;
   systemd.services.NetworkManager-wait-online.enable = false;
   services.automatic-timezoned.enable = true;
+
+  services.usbmuxd.enable = true;
 
   # Time zone
   i18n.defaultLocale = "en_US.UTF-8";
@@ -168,17 +168,28 @@ in
     alsa.support32Bit = true;
     pulse.enable = true;
     wireplumber.enable = true;
-  };
-  services.pipewire.wireplumber.extraConfig."10-bluez-sink" = {
-    "monitor.bluez.properties" = {
-      "bluez5.roles" = [
-        "a2dp_sink"
-        "a2dp_source"
-        "hsp_hs"
-        "hsp_ag"
-        "hfp_hf"
-        "hfp_ag"
-      ];
+
+    wireplumber.extraConfig."10-bluez-sink" = {
+      "monitor.bluez.properties" = {
+        "bluez5.roles" = [
+          "a2dp_sink"
+          "a2dp_source"
+          "hsp_hs"
+          "hsp_ag"
+          "hfp_hf"
+          "hfp_ag"
+        ];
+
+        "bluez5.codecs" = [
+          "sbc"
+          "sbc_xq"
+          "aac"
+          "ldac"
+        ];
+
+        # Optional: force 990/909 kbps LDAC
+        "bluez5.a2dp.ldac.quality" = "hq";
+      };
     };
   };
 
@@ -202,7 +213,10 @@ in
   programs.seahorse.enable = true;
   programs.dconf.enable = true;
   services.gvfs.enable = true;
-  services.udev.packages = with pkgs; [ gnome-settings-daemon ];
+  services.udev.packages = with pkgs; [
+    gnome-settings-daemon
+    picotool
+  ];
   services.accounts-daemon.enable = true;
 
   # Enable Steam
@@ -276,7 +290,12 @@ in
   };
 
   # Enable Docker
-  virtualisation.docker.enable = true;
+  virtualisation.docker = {
+    enable = true;
+    daemon.settings = {
+      dns = [ "1.1.1.1" ];
+    };
+  };
   virtualisation.waydroid.enable = true;
   virtualisation.waydroid.package = pkgs.waydroid-nftables;
 

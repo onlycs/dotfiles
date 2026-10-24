@@ -53,13 +53,8 @@
     sushi
 
     # code
-    android-studio
     jetbrains.idea
-    vscode
-    (google-antigravity.override { useFHS = false; })
     claude-code
-    inputs.nixos-chatgpt.packages.${system}.default
-    godot
     winboat
 
     # Internet
@@ -70,17 +65,6 @@
     choreo
     elastic-dashboard
 
-    freelens-bin
-    lens
-
-    (pkgs.symlinkJoin {
-      name = "aptakube-x11";
-      paths = [ pkgs.aptakube ];
-      buildInputs = [ pkgs.makeWrapper ];
-      postBuild = ''
-        wrapProgram $out/bin/aptakube \
-          --set GDK_BACKEND x11
-      '';
-    })
+    winbox
   ];
 }

@@ -2,6 +2,7 @@
   config,
   lib,
   modulesPath,
+  pkgs,
   ...
 }:
 let
@@ -43,17 +44,38 @@ in
       "tpm2-with-pin=yes"
     ];
   };
-  boot.initrd.kernelModules = [ ];
+  boot.initrd.kernelModules = [
+    "aesni_intel"
+  ];
   boot.kernelModules = [
     "kvm-amd"
     "v4l2loopback"
   ];
-  boot.extraModulePackages = with config.boot.kernelPackages; [ v4l2loopback ];
+  boot.extraModulePackages = with config.boot.kernelPackages; [
+    (v4l2loopback.overrideAttrs (old: {
+      postInstall = (old.postInstall or "") + ''
+        find $out/lib/modules -maxdepth 2 -type f -name 'modules.*' -delete
+      '';
+    }))
+  ];
   boot.extraModprobeConfig = ''
     options parport_pc io=0x378 irq=7 dma=1
     options v4l2loopback devices=1 video_nr=10 card_label="VirtualCam" exclusive_caps=1
   '';
   boot.kernelParams = [ "mt7921e.disable_aspm=1" ];
+  boot.kernelPackages = pkgs.linuxPackages_latest.extend (
+    kfinal: kprev: {
+      framework-laptop-kmod = kprev.framework-laptop-kmod.overrideAttrs (old: {
+        makeFlags = old.makeFlags ++ [
+          "INSTALL_MOD_PATH=${placeholder "out"}"
+          "INSTALL_MOD_DIR=extra"
+          "DEPMOD=true"
+        ];
+        installPhase = null; # fall back to stdenv's default: make ... modules_install
+        installTargets = [ "modules_install" ];
+      });
+    }
+  );
 
   fileSystems."/" = fs "@";
   fileSystems."/home" = fs "@home";
