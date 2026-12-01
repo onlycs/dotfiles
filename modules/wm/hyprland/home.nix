@@ -121,11 +121,11 @@ in
     enable = true;
 
     settings = {
-      preload = [ (toString colors.wallpaper) ];
+      preload = [ "${colors.wallpaper}" ];
       wallpaper = [
         {
           monitor = "";
-          path = toString colors.wallpaper;
+          path = "${colors.wallpaper}";
         }
       ];
     };

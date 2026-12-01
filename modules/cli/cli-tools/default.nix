@@ -59,6 +59,8 @@
     kubernetes-helm
     argocd
     android-tools
+    forgejo-cli
+    github-cli
 
     # framework
     framework-tool

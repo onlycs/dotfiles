@@ -15,7 +15,7 @@ in
       main = {
         gtk-theme = "Adwaita-dark";
         time-format = "%-l:%M %p";
-        layout = toString ./gtklock.xml;
+        layout = "${./gtklock.xml}";
       };
       userinfo = {
         under-clock = true;

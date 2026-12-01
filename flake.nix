@@ -70,6 +70,10 @@
       url = "git+ssh://git@codeberg.org/tendulkar/qbz.git";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake/beta";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -93,10 +97,14 @@
           specialArgs = { inherit inputs; };
           modules = [
             inputs.nixos-hardware.nixosModules.framework-16-7040-amd
+            inputs.sops-nix.nixosModules.sops
             lsfg-vk-flake.nixosModules.default
             fast-nix-gc.nixosModules.default
             lanzaboote.nixosModules.lanzaboote
-            { programs.solaar.enable = true; }
+            {
+              programs.solaar.enable = true;
+              programs.ydotool.enable = true;
+            }
             ./modules/system/secureboot.nix
             ./overlays/overlays.nix
             ./hosts/theseus/configuration.nix

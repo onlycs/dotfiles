@@ -1,0 +1,8 @@
+keys:
+  - &angad A456488751160C92315C975C78080E700D4594C333B1C631E61447005038CB6E
+  - &theseus age1fxq6m8nfsfazf2hpnlhryg283ykytx4sfdy3ksketyphjrhvz5gshwkv99
+creation_rules:
+  - path_regex: secrets/[^/]+$
+    key_groups:
+      - pgp: [*angad]
+        age: [*theseus]

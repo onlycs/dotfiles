@@ -2,23 +2,14 @@
   pkgs,
   lib,
   inputs,
+  config,
   ...
 }:
-let
-  regexReplace =
-    regex: replacement: str:
-    builtins.concatStringsSep "" (
-      map (part: if builtins.isList part then replacement part else part) (builtins.split regex str)
-    );
-
-  wghomeIni = builtins.readFile /home/angad/.dotfiles/assets/wghome.conf;
-  wghome = fromTOML (regexReplace "= ([^\n]*)" (m: ''= "${builtins.elemAt m 0}"'') wghomeIni);
-  nmdel = it: "${builtins.replaceStrings [ ", " "," ] [ ";" ";" ] it};";
-in
 {
   imports = [
     ./hardware-configuration.nix
     ../../modules/wm/shell
+    ../../modules/system/secrets.nix
   ];
 
   # Bootloader
@@ -34,34 +25,36 @@ in
     ethernet.macAddress = "preserve";
     wifi.macAddress = "random";
 
-    ensureProfiles.profiles.wghome = {
-      connection = {
-        id = "wghome";
-        type = "wireguard";
-        interface-name = "wghome";
-        autoconnect = false;
-      };
+    ensureProfiles = {
+      environmentFiles = [ config.sops.secrets.wghome-env.path ];
+      profiles.wghome = {
+        connection = {
+          id = "wghome";
+          type = "wireguard";
+          interface-name = "wghome";
+          autoconnect = false;
+        };
 
-      wireguard = {
-        private-key = wghome.Interface.PrivateKey;
-      };
+        wireguard.private-key = "$WGHOME_PRIVATE_KEY";
 
-      "wireguard-peer.${wghome.Peer.PublicKey}" = {
-        preshared-key = wghome.Peer.PresharedKey;
-        preshared-key-flags = 0;
-        endpoint = wghome.Peer.Endpoint;
-        allowed-ips = nmdel wghome.Peer.AllowedIPs;
-        persistent-keepalive = wghome.Peer.PersistentKeepalive;
-      };
+        "wireguard-peer.$WGHOME_PUBLIC_KEY" = {
+          preshared-key = "$WGHOME_PSK";
+          preshared-key-flags = 0;
 
-      ipv4 = {
-        method = "manual";
-        address1 = wghome.Interface.Address;
-        dns = nmdel wghome.Interface.DNS;
-        dns-search = "~cluster.local,~home";
-      };
+          endpoint = "$WGHOME_ENDPOINT";
+          allowed-ips = "0.0.0.0/0";
+          persistent-keepalive = 25;
+        };
 
-      ipv6.method = "disabled";
+        ipv4 = {
+          method = "manual";
+          address1 = "$WGHOME_ADDRESS";
+          dns = "10.43.53.53";
+          dns-search = "~cluster.local,~home";
+        };
+
+        ipv6.method = "disabled";
+      };
     };
   };
 
@@ -125,7 +118,7 @@ in
 
   programs.gnupg.agent = {
     enable = true;
-    pinentryPackage = pkgs.pinentry-qt;
+    pinentryPackage = pkgs.pinentry-gnome3;
   };
 
   # Enable CUPS to print documents
@@ -196,6 +189,7 @@ in
   # Enable fingerprint authentication for sudo and other services
   security.pam.services.gdm-password.fprintAuth = true;
   security.pam.services.sudo.fprintAuth = true;
+  # security.pam.services.enableGnomeKeyring = true;
 
   # Power
   services.upower.enable = true;
@@ -292,10 +286,26 @@ in
   # Enable Docker
   virtualisation.docker = {
     enable = true;
+    enableOnBoot = false;
     daemon.settings = {
       dns = [ "1.1.1.1" ];
     };
   };
+  systemd.services.boot-kick =
+    let
+      lazyUnits = [
+        "docker.service"
+      ];
+    in
+    {
+      description = "Start Docker in the background";
+      wantedBy = [ "multi-user.target" ];
+      serviceConfig = {
+        Type = "oneshot";
+        ExecStart = "${pkgs.systemd}/bin/systemctl start --no-block ${lib.concatStringsSep " " lazyUnits}";
+      };
+    };
+
   virtualisation.waydroid.enable = true;
   virtualisation.waydroid.package = pkgs.waydroid-nftables;
 
@@ -309,6 +319,11 @@ in
     inputs.claude-desktop.packages.${pkgs.stdenv.hostPlatform.system}.default
     glib
     libmtp
+
+    # Keys
+    sops
+    sequoia-sq
+    sequoia-chameleon-gnupg
   ];
 
   environment.shells = with pkgs; [
@@ -358,22 +373,9 @@ in
       enable = true;
 
       defaultFonts = {
-        # sansSerif = [
-        #   "Inter Display"
-        #   "Noto Sans"
-        #   "Noto Sans CJK SC"
-        # ];
-
-        # serif = [
-        #   "Noto Serif"
-        #   "Noto Serif CJK SC"
-        # ];
-
         monospace = [
           "JetBrainsMono Nerd Font"
         ];
-
-        # emoji = [ "Noto Color Emoji" ];
       };
     };
   };

@@ -27,7 +27,7 @@
   };
 
   home.shellAliases = {
-    rebuild = "sudo SSH_AUTH_SOCK='/home/angad/.bitwarden-ssh-agent.sock' nixos-rebuild switch --flake ~/.dotfiles --impure";
+    rebuild = "sudo SSH_AUTH_SOCK='/home/angad/.bitwarden-ssh-agent.sock' nixos-rebuild switch --flake ~/.dotfiles";
   };
 
   # Host-specific environment variables
@@ -50,5 +50,5 @@
 
   dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
 
-  home.stateVersion = "26.05";
+  home.stateVersion = "26.11";
 }

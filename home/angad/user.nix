@@ -17,6 +17,7 @@ in
       "input"
       "adbusers"
       "dialout"
+      "ydotool"
     ];
     shell = pkgs.nushell;
   };

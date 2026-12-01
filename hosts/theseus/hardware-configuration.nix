@@ -34,15 +34,10 @@ in
     "usb_storage"
     "sd_mod"
   ];
-  boot.initrd.systemd.enable = true;
   boot.initrd.luks.devices."cryptroot" = {
     device = "/dev/disk/by-label/cryptfs";
     allowDiscards = true;
-    crypttabExtraOpts = [
-      "tpm2-device=auto"
-      "tpm2-pcrs=0+2+7"
-      "tpm2-with-pin=yes"
-    ];
+    crypttabExtraOpts = [ "tpm2-device=auto" ];
   };
   boot.initrd.kernelModules = [
     "aesni_intel"
@@ -91,10 +86,6 @@ in
     ];
   };
 
-  swapDevices = [
-    { device = "/dev/disk/by-label/swapfs"; }
-  ];
-
   # Enables DHCP on each ethernet and wireless interface. In case of scripted networking
   # (the default) this is the recommended approach. When using systemd-networkd it's
   # still possible to use this option, but it's recommended to use it in conjunction
@@ -107,7 +98,7 @@ in
 
   hardware.fw-fanctrl = {
     enable = true;
-    config = {
+    settings = {
       strategies = {
         silent = {
           fanSpeedUpdateFrequency = 5;

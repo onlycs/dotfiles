@@ -1,9 +1,4 @@
-{
-  config,
-  pkgs,
-  lib,
-  ...
-}:
+{ ... }:
 
 {
   programs.nushell = {
@@ -27,9 +22,9 @@
     '';
     envFile.text = ''
       $env.EDITOR = "vim"
+      $env.FJ_FALLBACK_HOST = "https://codeberg.org"
 
       use std "path add"
-
       path add ~/.local/bin
     '';
   };

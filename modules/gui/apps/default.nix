@@ -25,7 +25,7 @@
     loupe
     ffmpeg
     wf-recorder
-    inputs.qbz.packages.${pkgs.system}.default
+    # inputs.qbz.packages.${pkgs.system}.default
 
     # Graphics & Design
     gimp
@@ -56,6 +56,9 @@
     jetbrains.idea
     claude-code
     winboat
+    opencode
+    opencode-desktop
+    opencode-claude-auth
 
     # Internet
     qbittorrent
