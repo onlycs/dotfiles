@@ -1,6 +1,6 @@
 # What modules/wm/hyprland/execs.nix starts that Plasma doesn't already.
-# (Plasma has its own polkit agent; gnome-keyring is a system service;
-# vicinae and mpris-proxy are systemd units in home.nix.)
+# (Plasma has its own polkit agent, keyring and clipboard history;
+# mpris-proxy is a systemd unit in home.nix.)
 { pkgs, ... }:
 {
   xdg.configFile."autostart/bitwarden.desktop".text = ''

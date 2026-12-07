@@ -6,7 +6,7 @@ let
   wlCopy = "${pkgs.wl-clipboard}/bin/wl-copy";
 in
 {
-  # Print: region screenshot to ~/Pictures/Screenshots, copy it, open in Loupe.
+  # Print: region screenshot to ~/Pictures/Screenshots, copy it, open in Gwenview.
   screenshot = pkgs.writeShellScript "screenshot-region" ''
     dir="$HOME/Pictures/Screenshots"
     mkdir -p "$dir"
@@ -14,7 +14,7 @@ in
     ${spectacle} --background --nonotify --region --output "$file" || exit 1
     [ -s "$file" ] || exit 0
     ${wlCopy} --type image/png < "$file"
-    ${pkgs.loupe}/bin/loupe "$file" &
+    ${pkgs.kdePackages.gwenview}/bin/gwenview "$file" &
   '';
 
   # Super+Print: OCR a region into the clipboard.

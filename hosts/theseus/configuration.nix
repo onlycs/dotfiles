@@ -8,7 +8,6 @@
 {
   imports = [
     ./hardware-configuration.nix
-    ../../modules/wm/shell
     ../../modules/system/secrets.nix
   ];
 
@@ -105,7 +104,6 @@
   };
   hardware.xpadneo.enable = true;
   hardware.steam-hardware.enable = true;
-  services.blueman.enable = true;
 
   # Enable fingerprint support
   services.fprintd.enable = true;
@@ -120,13 +118,14 @@
     wayland.enable = true;
   };
   programs.kwindle.enable = true;
+  programs.partition-manager.enable = true;
 
   # Firmware updates
   services.fwupd.enable = true;
 
   programs.gnupg.agent = {
     enable = true;
-    pinentryPackage = pkgs.pinentry-gnome3;
+    pinentryPackage = pkgs.pinentry-qt;
   };
 
   # Enable CUPS to print documents
@@ -146,18 +145,13 @@
   xdg.portal = {
     enable = true;
 
-    extraPortals = with pkgs; [
-      xdg-desktop-portal-gtk
-      inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland
-    ];
+    # Plasma adds xdg-desktop-portal-kde; GTK stays as a fallback.
+    extraPortals = with pkgs; [ xdg-desktop-portal-gtk ];
 
-    config = {
-      common.default = [ "gtk" ];
-      hyprland.default = [
-        "hyprland"
-        "gtk"
-      ];
-    };
+    config.common.default = [
+      "kde"
+      "gtk"
+    ];
   };
 
   # Enable sound with pipewire
@@ -207,18 +201,10 @@
   services.flatpak.enable = true;
   programs.nix-ld.enable = true;
 
-  # Gnome etc
-  services.gnome.gnome-keyring.enable = true;
-  services.gnome.gnome-settings-daemon.enable = true;
-  services.gnome.gnome-online-accounts.enable = true;
-  services.gnome.evolution-data-server.enable = true;
-  programs.seahorse.enable = true;
+  # Plasma provides the keyring (KWallet, unlocked at login), polkit agent,
+  # bluetooth, network and audio applets. dconf stays for GTK apps.
   programs.dconf.enable = true;
-  services.gvfs.enable = true;
-  services.udev.packages = with pkgs; [
-    gnome-settings-daemon
-    picotool
-  ];
+  services.udev.packages = with pkgs; [ picotool ];
   services.accounts-daemon.enable = true;
 
   # Enable Steam
@@ -322,7 +308,6 @@
 
   # System packages
   environment.systemPackages = with pkgs; [
-    polkit_gnome
     bitwarden-desktop
     inputs.claude-desktop.packages.${pkgs.stdenv.hostPlatform.system}.default
     glib

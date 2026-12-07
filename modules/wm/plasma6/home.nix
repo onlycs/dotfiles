@@ -1,7 +1,6 @@
 { pkgs, ... }:
 let
   variables = import ./variables.nix;
-  colors = import ../../colors { inherit pkgs; };
 in
 {
   imports = [
@@ -23,26 +22,6 @@ in
     kdePackages.spectacle
   ];
 
-  # Launcher, clipboard history and emoji picker (same as on Hyprland).
-  programs.vicinae = {
-    enable = true;
-    systemd = {
-      enable = true;
-      autoStart = true;
-    };
-  };
-
-  home.file = {
-    ".local/share/vicinae/themes/matugen.toml" = {
-      source = colors.vicinae;
-      force = true;
-    };
-    ".config/vicinae/home.json" = {
-      source = ../shell/vicinae.jsonc;
-      force = true;
-    };
-  };
-
   # Forward bluetooth media buttons to MPRIS.
   services.mpris-proxy.enable = true;
 
@@ -62,6 +41,12 @@ in
         number = 10;
         rows = 1;
       };
+    };
+
+    # Dolphin's "Open Terminal" and friends use kitty, like nautilus-open-any-terminal did.
+    configFile.kdeglobals.General = {
+      TerminalApplication = "kitty";
+      TerminalService = "kitty.desktop";
     };
 
     configFile.kwinrc = {

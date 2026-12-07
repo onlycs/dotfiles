@@ -11,15 +11,8 @@ let
     # Apps
     terminal = h.hotkey "Kitty" "Meta+T" "kitty";
     browser = h.hotkey "Zen" "Meta+F" "zen-beta";
-    files = h.hotkey "Nautilus" "Meta+E" "nautilus";
-    taskManager = h.hotkey "Mission Center" "Ctrl+Shift+Esc" "missioncenter";
     # Was `wayle panel settings`; wayle is a Hyprland bar, so Plasma's settings.
     settings = h.hotkey "System Settings" "Meta+I" "systemsettings";
-
-    # Vicinae: tapping Super alone opens the launcher, like the SUPER_L release bind.
-    launcher = h.hotkey "Vicinae" "Meta" "vicinae toggle";
-    clipboard = h.hotkey "Clipboard history" "Meta+V" "vicinae vicinae://launch/clipboard/history";
-    emoji = h.hotkey "Emoji picker" "Meta+." "vicinae vicinae://launch/core/search-emojis";
 
     # Utilities
     studentId = h.hotkey "Copy student ID" "Meta+U" ''bash -c "printf 122885103 | wl-copy"'';
@@ -49,18 +42,25 @@ in
       // h.desktopShortcuts "Window to Desktop" "Meta+Alt"; # doesn't follow, like follow = false
 
       plasmashell = h.taskManagerEntries // {
-        "activate application launcher" = "Alt+F1"; # free up Meta for vicinae
+        "activate application launcher" = "Alt+F1"; # free up Meta for KRunner
         "manage activities" = [ ]; # Meta+Q
-        "show-on-mouse-pos" = [ ]; # Meta+V (klipper)
+        "show-on-mouse-pos" = "Meta+V"; # Klipper clipboard history (was vicinae)
       };
+
+      # Tapping Super alone opens KRunner, like vicinae on the SUPER_L release bind.
+      "org.kde.krunner.desktop"._launch = [
+        "Meta"
+        "Alt+Space"
+      ];
 
       ksmserver."Lock Session" = [
         "Meta+L"
         "Screensaver"
       ];
 
-      "org.kde.dolphin.desktop"._launch = [ ]; # Meta+E
-      "org.kde.plasma.emojier.desktop"._launch = [ ]; # Meta+.
+      "org.kde.dolphin.desktop"._launch = "Meta+E"; # was nautilus
+      "org.kde.plasma-systemmonitor.desktop"._launch = "Ctrl+Shift+Esc"; # was missioncenter
+      "org.kde.plasma.emojier.desktop"._launch = "Meta+."; # was vicinae emoji search
       "org.kde.kscreen.desktop".ShowOSD = [ ]; # Meta+P
       "org.kde.spectacle.desktop" = {
         _launch = [ ]; # Print

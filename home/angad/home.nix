@@ -16,7 +16,7 @@
     ../../modules/gui/apps
     ../../modules/gui/zed-editor
     ../../modules/gui/zen-browser
-    ../../modules/gui/gtk
+    # ../../modules/gui/gtk # Plasma themes GTK apps (Breeze) itself
     ../../modules/wm/easyeffects/home.nix
   ];
 
@@ -40,6 +40,7 @@
 
   services.gpg-agent = {
     enable = true;
+    pinentry.package = pkgs.pinentry-qt;
   };
 
   xdg.desktopEntries.aptakube = {

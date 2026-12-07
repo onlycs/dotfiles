@@ -3,24 +3,22 @@ let
   h = import ./utils.nix { inherit lib; };
   variables = import ./variables.nix;
 
+  # Hyprland's float rules, with the GNOME apps swapped for their KDE
+  # replacements (file-roller -> Ark, gnome-calculator -> KCalc,
+  # GNOME Settings -> System Settings, Loupe -> Gwenview). The audio mixers
+  # and blueman are Plasma applets/settings pages now, not windows.
   floatWindowClasses = [
-    "org.gnome.FileRoller"
-    "file-roller"
-    "blueman-manager"
+    "org.kde.ark"
     "com.github.GradienceTeam.Gradience"
     "system-config-printer"
     "org.quickshell"
-    "org.gnome.Settings"
-    "org.pulseaudio.pavucontrol"
-    "com.saivert.pwvucontrol"
-    "org.gnome.Calculator"
+    "systemsettings"
+    "org.kde.kcalc"
   ];
 
   resizeWindowClasses = [
-    "org.gnome.Settings"
-    "org.pulseaudio.pavucontrol"
-    "com.saivert.pwvucontrol"
-    "org.gnome.Loupe"
+    "systemsettings"
+    "org.kde.gwenview"
     "bitwarden"
   ];
 
