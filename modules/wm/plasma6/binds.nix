@@ -11,7 +11,6 @@ let
     # Apps
     terminal = h.hotkey "Kitty" "Meta+T" "kitty";
     browser = h.hotkey "Zen" "Meta+F" "zen-beta";
-    # Was `wayle panel settings`; wayle is a Hyprland bar, so Plasma's settings.
     settings = h.hotkey "System Settings" "Meta+I" "systemsettings";
 
     # Utilities
