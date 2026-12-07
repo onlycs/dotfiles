@@ -58,8 +58,8 @@ in
     configFile.kwinrc = {
       Windows.Placement = "Centered";
 
-      # vibe-kwindle. Reloaded on `qdbus org.kde.KWin /KWin reconfigure`.
-      Dwindle = {
+      # kwindle. Reloaded on `qdbus org.kde.KWin /KWin reconfigure`.
+      Kwindle = {
         GapsIn = variables.gapsIn;
         GapsOut = variables.gapsOut;
         # Same float rules as the Hyprland config (anchored regexes).

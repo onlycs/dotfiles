@@ -715,6 +715,26 @@
         "type": "github"
       }
     },
+    "kwindle": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796624400,
+        "narHash": "sha256-FqoLkUzeuIuAlsV08at1J5skOu+wEYfoCak+fY4xDRw=",
+        "owner": "onlycs",
+        "repo": "vibe-kwindle",
+        "rev": "0fa7402e8ec921fcb99d526a647d9b5ed0bb95a9",
+        "type": "github"
+      },
+      "original": {
+        "owner": "onlycs",
+        "repo": "vibe-kwindle",
+        "type": "github"
+      }
+    },
     "lanzaboote": {
       "inputs": {
         "crane": "crane",
@@ -1070,6 +1090,7 @@
         "helium": "helium",
         "home-manager": "home-manager",
         "hyprland": "hyprland",
+        "kwindle": "kwindle",
         "lanzaboote": "lanzaboote",
         "lsfg-vk-flake": "lsfg-vk-flake",
         "nixos-chatgpt": "nixos-chatgpt",
@@ -1079,7 +1100,6 @@
         "plasma-manager": "plasma-manager",
         "qbz": "qbz",
         "sops-nix": "sops-nix",
-        "vibe-kwindle": "vibe-kwindle",
         "vicinae": "vicinae",
         "zen-browser": "zen-browser"
       }
@@ -1292,26 +1312,6 @@
       "original": {
         "owner": "numtide",
         "repo": "treefmt-nix",
-        "type": "github"
-      }
-    },
-    "vibe-kwindle": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796623926,
-        "narHash": "sha256-3F9foglVrPsee55RZ6YcbJ6HJAnY+w3sGnQ6uMvdjcQ=",
-        "owner": "onlycs",
-        "repo": "vibe-kwindle",
-        "rev": "9cd6b32353d6c76a9a2675a7865bfd52e6884edf",
-        "type": "github"
-      },
-      "original": {
-        "owner": "onlycs",
-        "repo": "vibe-kwindle",
         "type": "github"
       }
     },

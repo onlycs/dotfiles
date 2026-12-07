@@ -79,7 +79,7 @@
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    vibe-kwindle = {
+    kwindle = {
       url = "github:onlycs/vibe-kwindle";
       inputs.nixpkgs.follows = "nixpkgs";
     };
@@ -110,7 +110,7 @@
             lsfg-vk-flake.nixosModules.default
             fast-nix-gc.nixosModules.default
             lanzaboote.nixosModules.lanzaboote
-            inputs.vibe-kwindle.nixosModules.default
+            inputs.kwindle.nixosModules.default
             {
               programs.solaar.enable = true;
               programs.ydotool.enable = true;

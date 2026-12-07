@@ -65,11 +65,11 @@ in
     };
 
     configFile.kwinrc = {
-      # github:onlycs/vibe-kwindle, installed by programs.vibe-kwindle in
+      # kwindle (github:onlycs/vibe-kwindle), installed by programs.kwindle in
       # hosts/theseus/configuration.nix.
       Plugins = {
-        dwindleEnabled = true;
-        dwindleanimEnabled = true;
+        kwindleEnabled = true;
+        kwindleanimEnabled = true;
       };
 
       # Hyprland input:follow_mouse = 1: focus follows the cursor, no raise.

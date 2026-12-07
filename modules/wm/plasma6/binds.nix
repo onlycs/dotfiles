@@ -37,7 +37,7 @@ in
         "Window On All Desktops" = "Meta+P"; # pin (pinned windows always float)
         "Window Fullscreen" = "Meta+G";
         "Window Close" = "Meta+Q";
-        "DwindleToggleFloat" = "Meta+W"; # vibe-kwindle
+        "KwindleToggleFloat" = "Meta+W"; # kwindle
 
         # Defaults that collide with the binds above.
         Overview = [ ]; # Meta+W
@@ -68,7 +68,7 @@ in
       };
     };
 
-    # Super+LMB / Super+RMB belong to vibe-kwindle (Hyprland-style
+    # Super+LMB / Super+RMB belong to kwindle (Hyprland-style
     # drag-to-retile and split resizing), so KWin's own versions are off.
     configFile.kwinrc.MouseBindings = {
       CommandAllKey = "Meta";
