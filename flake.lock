@@ -969,6 +969,29 @@
         "openlogi"
       ]
     },
+    "plasma-manager": {
+      "inputs": {
+        "home-manager": [
+          "home-manager"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1785762349,
+        "narHash": "sha256-jZhZkzAwc7f3exzcTDJWP2WCAchCv0iNC3UF/QsahdQ=",
+        "owner": "nix-community",
+        "repo": "plasma-manager",
+        "rev": "a19a2a029fa180911bd89c554dca1616e10f4c1d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "plasma-manager",
+        "type": "github"
+      }
+    },
     "pre-commit": {
       "inputs": {
         "flake-compat": "flake-compat_3",
@@ -1053,8 +1076,10 @@
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_2",
         "openlogi": "openlogi",
+        "plasma-manager": "plasma-manager",
         "qbz": "qbz",
         "sops-nix": "sops-nix",
+        "vibe-kwindle": "vibe-kwindle",
         "vicinae": "vicinae",
         "zen-browser": "zen-browser"
       }
@@ -1267,6 +1292,26 @@
       "original": {
         "owner": "numtide",
         "repo": "treefmt-nix",
+        "type": "github"
+      }
+    },
+    "vibe-kwindle": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796623926,
+        "narHash": "sha256-3F9foglVrPsee55RZ6YcbJ6HJAnY+w3sGnQ6uMvdjcQ=",
+        "owner": "onlycs",
+        "repo": "vibe-kwindle",
+        "rev": "9cd6b32353d6c76a9a2675a7865bfd52e6884edf",
+        "type": "github"
+      },
+      "original": {
+        "owner": "onlycs",
+        "repo": "vibe-kwindle",
         "type": "github"
       }
     },

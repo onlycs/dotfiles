@@ -113,6 +113,14 @@
   # Enable the X11 windowing system
   services.xserver.enable = false;
 
+  # KDE Plasma with Hyprland-style dwindle tiling (github:onlycs/vibe-kwindle)
+  services.desktopManager.plasma6.enable = true;
+  services.displayManager.sddm = {
+    enable = true;
+    wayland.enable = true;
+  };
+  programs.vibe-kwindle.enable = true;
+
   # Firmware updates
   services.fwupd.enable = true;
 
