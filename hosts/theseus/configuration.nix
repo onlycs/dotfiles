@@ -308,6 +308,10 @@
 
   # System packages
   environment.systemPackages = with pkgs; [
+    # System Settings > Login Screen (SDDM). It writes
+    # /etc/sddm.conf.d/kde_settings.conf, which overrides 00-nixos.conf.
+    kdePackages.sddm-kcm
+
     bitwarden-desktop
     inputs.claude-desktop.packages.${pkgs.stdenv.hostPlatform.system}.default
     glib
