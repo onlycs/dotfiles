@@ -6,7 +6,7 @@
   imports = [
     ../../modules/cli/cli-tools
     ../../modules/cli/git
-    ../../modules/cli/ssh
+    ../../modules/cli/ssh/home.nix
     ../../modules/cli/zsh
     ../../modules/cli/nushell
     ../../modules/wm/hyprland/home.nix

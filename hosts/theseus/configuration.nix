@@ -10,6 +10,7 @@
     ./hardware-configuration.nix
     ../../modules/wm/shell
     ../../modules/system/secrets.nix
+    ../../modules/cli/ssh
   ];
 
   # Bootloader
@@ -201,6 +202,7 @@
 
   # Gnome etc
   services.gnome.gnome-keyring.enable = true;
+  services.gnome.gcr-ssh-agent.enable = true;
   services.gnome.gnome-settings-daemon.enable = true;
   services.gnome.gnome-online-accounts.enable = true;
   services.gnome.evolution-data-server.enable = true;
