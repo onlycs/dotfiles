@@ -53,6 +53,14 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    kwindle = {
+      url = "github:onlycs/vibe-kwindle";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    kwi = {
+      url = "github:wito-dev/nix-kwi";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     lanzaboote = {
       url = "github:nix-community/lanzaboote/v1.1.0";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -65,6 +73,11 @@
       url = "github:AprilNEA/OpenLogi";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    plasma-manager = {
+      url = "github:nix-community/plasma-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
+    };
     # a private mirror of the defunct https://github.com/vicrodh/qbz because no better option exists
     qbz = {
       url = "git+ssh://git@codeberg.org/tendulkar/qbz.git";
@@ -72,10 +85,6 @@
     };
     sops-nix = {
       url = "github:Mic92/sops-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    zen-browser = {
-      url = "github:0xc000022070/zen-browser-flake/beta";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -88,6 +97,7 @@
       fast-nix-gc,
       lanzaboote,
       openlogi,
+      kwi,
       ...
     }:
     {
@@ -101,6 +111,7 @@
             lsfg-vk-flake.nixosModules.default
             fast-nix-gc.nixosModules.default
             lanzaboote.nixosModules.lanzaboote
+            inputs.kwindle.nixosModules.default
             {
               programs.solaar.enable = true;
               programs.ydotool.enable = true;
@@ -114,7 +125,13 @@
               nix.optimise.automatic = false;
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
+              # A stray file at a managed path gets moved aside instead of
+              # aborting the whole home activation.
+              home-manager.backupFileExtension = "hm-backup";
               home-manager.extraSpecialArgs = { inherit inputs; };
+              home-manager.sharedModules = [
+                inputs.plasma-manager.homeModules.plasma-manager
+              ];
               home-manager.users.angad = import ./home/angad/home.nix;
             }
           ];

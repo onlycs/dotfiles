@@ -1,0 +1,84 @@
+/* Generated from modules/colors: about: pages (settings, new tab, addons...) */
+@-moz-document url-prefix("about:"), url-prefix("chrome:") {
+  :root {
+    /* --- Firefox design tokens (menus, panels, settings, buttons) --- */
+    --background-color-canvas: {{ surface_container_lowest }} !important;
+    --background-color-box: {{ surface_container_low }} !important;
+    --background-color-box-info: {{ surface_container }} !important;
+    --background-color-overlay: {{ surface_container_high }} !important;
+    --background-color-list-item-hover: {{ surface_container_high }} !important;
+    --text-color: {{ on_surface }} !important;
+    --text-color-list-item-hover: {{ on_surface }} !important;
+    --text-color-deemphasized: {{ on_surface_variant }} !important;
+    --icon-color: {{ on_surface }} !important;
+    --border-color: {{ outline_variant }} !important;
+    --border-color-deemphasized: {{ surface_container_high }} !important;
+    --border-color-interactive: {{ outline }} !important;
+    --border-color-interactive-hover: {{ on_surface_variant }} !important;
+    --border-color-selected: {{ primary }} !important;
+    --focus-outline-color: {{ primary }} !important;
+    --color-accent-primary: {{ primary }} !important;
+    --color-accent-primary-hover: {{ primary_fixed_dim }} !important;
+    --color-accent-primary-active: {{ primary_fixed_dim }} !important;
+    --color-accent-primary-selected: {{ primary }} !important;
+    --text-color-accent-primary-selected: {{ on_primary }} !important;
+    --link-color: {{ primary }} !important;
+    --link-color-hover: {{ primary_fixed_dim }} !important;
+    --link-color-active: {{ primary_fixed_dim }} !important;
+
+    --button-background-color: {{ surface_container_high }} !important;
+    --button-background-color-hover: {{ surface_container_highest }} !important;
+    --button-background-color-active: {{ surface_container_highest }} !important;
+    --button-text-color: {{ on_surface }} !important;
+    --button-text-color-hover: {{ on_surface }} !important;
+    --button-text-color-active: {{ on_surface }} !important;
+    --button-background-color-primary: {{ primary }} !important;
+    --button-background-color-primary-hover: {{ primary_fixed_dim }} !important;
+    --button-background-color-primary-active: {{ primary_fixed_dim }} !important;
+    --button-text-color-primary: {{ on_primary }} !important;
+    --button-text-color-primary-hover: {{ on_primary }} !important;
+    --button-text-color-primary-active: {{ on_primary }} !important;
+    --button-background-color-ghost-hover: {{ surface_container_high }} !important;
+    --button-background-color-ghost-active: {{ surface_container_highest }} !important;
+
+    --card-background-color: {{ surface_container_low }} !important;
+    --card-border-color: {{ outline_variant }} !important;
+    --table-background-color: {{ surface_container_low }} !important;
+    --table-border-color: {{ outline_variant }} !important;
+    --table-row-background-color-alternate: {{ surface_container }} !important;
+
+    --panel-background-color: {{ surface_container }} !important;
+    --panel-text-color: {{ on_surface }} !important;
+    --panel-border-color: {{ outline_variant }} !important;
+    --panel-separator-color: {{ outline_variant }} !important;
+    --arrowpanel-background: {{ surface_container }} !important;
+    --arrowpanel-color: {{ on_surface }} !important;
+    --arrowpanel-border-color: {{ outline_variant }} !important;
+    --menu-background-color: {{ surface_container }} !important;
+    --menu-color: {{ on_surface }} !important;
+    --menu-border-color: {{ outline_variant }} !important;
+    --menuitem-hover-background-color: {{ surface_container_high }} !important;
+    --panel-item-hover-bgcolor: {{ surface_container_high }} !important;
+    --panel-item-active-bgcolor: {{ surface_container_highest }} !important;
+
+    --in-content-page-background: {{ surface_container_lowest }} !important;
+    --in-content-page-color: {{ on_surface }} !important;
+    --in-content-text-color: {{ on_surface }} !important;
+    --in-content-box-background: {{ surface_container_low }} !important;
+    background-color: {{ surface_container_lowest }} !important;
+  }
+}
+
+@-moz-document url("about:newtab"), url("about:home") {
+  :root {
+    --newtab-background-color: {{ surface_container_lowest }} !important;
+    --newtab-background-color-secondary: {{ surface_container }} !important;
+    --newtab-element-hover-color: {{ surface_container_high }} !important;
+    --newtab-text-primary-color: {{ on_surface }} !important;
+    --newtab-wordmark-color: {{ on_surface }} !important;
+    --newtab-primary-action-background: {{ primary }} !important;
+  }
+  .card-outer:is(:hover, :focus, .active):not(.placeholder) .card-title {
+    color: {{ primary }} !important;
+  }
+}

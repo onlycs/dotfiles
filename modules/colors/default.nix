@@ -33,9 +33,9 @@ in
   gtk4 = theme ./gtk4.css;
   hyprland = theme ./hyprland.lua;
   vicinae = theme ./vicinae.toml;
-  zen = {
-    userChrome = theme ./zen-userChrome.css;
-    userContent = theme ./zen-userContent.css;
+  librewolf = {
+    userChrome = theme ./librewolf-userChrome.css;
+    userContent = theme ./librewolf-userContent.css;
   };
   gtklock = theme ./gtklock.css;
 }

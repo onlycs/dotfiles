@@ -10,9 +10,9 @@ Personal NixOS system configuration, managed as a flake with [home-manager](http
 - **Shell**: zsh
 - **Terminal**: [kitty](https://sw.kovidgoyal.net/kitty/)
 - **Editor**: [Zed](https://zed.dev/)
-- **Browser**: [Zen](https://zen-browser.app/)
+- **Browser**: [LibreWolf](https://librewolf.net/)
 - **Launcher**: [Vicinae](https://github.com/vicinaehq/vicinae)
-- **Theming**: wallpaper-derived Material You palette via [matugen](https://github.com/InioX/matugen), templated out to GTK, Hyprland, Vicinae, and Zen
+- **Theming**: wallpaper-derived Material You palette via [matugen](https://github.com/InioX/matugen), templated out to GTK, Hyprland, Vicinae, and LibreWolf
 
 ## Layout
 
@@ -28,7 +28,7 @@ Personal NixOS system configuration, managed as a flake with [home-manager](http
 │       └── home.nix           # Home-manager entry point
 ├── modules/
 │   ├── cli/                   # git, kitty, zsh, ssh, cli-tools
-│   ├── gui/                   # apps, gtk, zed-editor, zen-browser
+│   ├── gui/                   # apps, gtk, zed-editor, librewolf
 │   ├── wm/                    # hyprland, wayle, easyeffects
 │   └── colors/                # matugen-based theme generator + templates
 └── wallpapers/
@@ -38,7 +38,7 @@ Each module is a self-contained home-manager/NixOS module, imported from `home.n
 
 ### Theming
 
-`modules/colors` generates a color scheme from `wallpaper.jpg` using `matugen`, then feeds the resulting JSON through `processor.py` (Jinja2) to render theme files for GTK3/4, Hyprland, Vicinae, and Zen's `userChrome`/`userContent`. Swap the wallpaper to regenerate the whole system's palette.
+`modules/colors` generates a color scheme from `wallpaper.jpg` using `matugen`, then feeds the resulting JSON through `processor.py` (Jinja2) to render theme files for GTK3/4, Hyprland, Vicinae, and LibreWolf's `userChrome`/`userContent`. Swap the wallpaper to regenerate the whole system's palette.
 
 ## Usage
 

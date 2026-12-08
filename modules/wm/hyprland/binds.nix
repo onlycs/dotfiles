@@ -46,7 +46,7 @@ in
   ++ [
     (bind "CTRL + SHIFT + Escape" (exec "missioncenter"))
     (bind "SUPER + T" (exec "kitty"))
-    (bind "SUPER + F" (exec "zen-beta"))
+    (bind "SUPER + F" (exec "librewolf"))
     (bind "SUPER + E" (exec "nautilus"))
     (bind "SUPER + I" (exec "${ipc} panel settings"))
   ]

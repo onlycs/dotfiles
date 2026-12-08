@@ -5,6 +5,7 @@
     inputs.antigravity-nix.overlays.default
     inputs.headlamp.overlays.default
     inputs.claude-code.overlays.default
+    inputs.kwi.overlays.default
     (final: prev: {
       sequoia-sq = prev.sequoia-sq.overrideAttrs (_: {
         cargoBuildNoDefaultFeatures = true;

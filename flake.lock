@@ -378,27 +378,6 @@
         "type": "github"
       }
     },
-    "home-manager_2": {
-      "inputs": {
-        "nixpkgs": [
-          "zen-browser",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1794715309,
-        "narHash": "sha256-awkBBs5ctFKgEYjpNGpi3t/VqF589n5EWfdinRb2gNI=",
-        "owner": "nix-community",
-        "repo": "home-manager",
-        "rev": "a1293da7dd8e497e08d26173f97e2976b36a31ea",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-community",
-        "repo": "home-manager",
-        "type": "github"
-      }
-    },
     "hyprcursor": {
       "inputs": {
         "hyprlang": [
@@ -715,6 +694,63 @@
         "type": "github"
       }
     },
+    "kwi": {
+      "inputs": {
+        "kwi-src": "kwi-src",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796651962,
+        "narHash": "sha256-qHr+ouzeVntbhNOl17ulP2dSFsWyQwSkpKN4QbiA4gE=",
+        "owner": "wito-dev",
+        "repo": "nix-kwi",
+        "rev": "28de824d3f2090b20558e77a08b3706cfb248c0f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "wito-dev",
+        "repo": "nix-kwi",
+        "type": "github"
+      }
+    },
+    "kwi-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796613487,
+        "narHash": "sha256-yIytjI39bmWXHWslgDYzekht3iIv3OSRLEFl4qbZvqc=",
+        "ref": "refs/heads/master",
+        "rev": "0f711e316092a98e5977cf0867138bad86350dfb",
+        "revCount": 237,
+        "type": "git",
+        "url": "https://invent.kde.org/utilities/kwi.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://invent.kde.org/utilities/kwi.git"
+      }
+    },
+    "kwindle": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796663913,
+        "narHash": "sha256-Eou7qpYJGQyzxTTI+gfLlog2eH3/f8V8Fz0HYIG5bcw=",
+        "owner": "onlycs",
+        "repo": "vibe-kwindle",
+        "rev": "85fad92b3429a0f97eef532ad44bacc149a11b71",
+        "type": "github"
+      },
+      "original": {
+        "owner": "onlycs",
+        "repo": "vibe-kwindle",
+        "type": "github"
+      }
+    },
     "lanzaboote": {
       "inputs": {
         "crane": "crane",
@@ -969,6 +1005,29 @@
         "openlogi"
       ]
     },
+    "plasma-manager": {
+      "inputs": {
+        "home-manager": [
+          "home-manager"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1785762349,
+        "narHash": "sha256-jZhZkzAwc7f3exzcTDJWP2WCAchCv0iNC3UF/QsahdQ=",
+        "owner": "nix-community",
+        "repo": "plasma-manager",
+        "rev": "a19a2a029fa180911bd89c554dca1616e10f4c1d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "plasma-manager",
+        "type": "github"
+      }
+    },
     "pre-commit": {
       "inputs": {
         "flake-compat": "flake-compat_3",
@@ -1047,16 +1106,18 @@
         "helium": "helium",
         "home-manager": "home-manager",
         "hyprland": "hyprland",
+        "kwi": "kwi",
+        "kwindle": "kwindle",
         "lanzaboote": "lanzaboote",
         "lsfg-vk-flake": "lsfg-vk-flake",
         "nixos-chatgpt": "nixos-chatgpt",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_2",
         "openlogi": "openlogi",
+        "plasma-manager": "plasma-manager",
         "qbz": "qbz",
         "sops-nix": "sops-nix",
-        "vicinae": "vicinae",
-        "zen-browser": "zen-browser"
+        "vicinae": "vicinae"
       }
     },
     "rust-overlay": {
@@ -1341,28 +1402,6 @@
       "original": {
         "owner": "hyprwm",
         "repo": "xdg-desktop-portal-hyprland",
-        "type": "github"
-      }
-    },
-    "zen-browser": {
-      "inputs": {
-        "home-manager": "home-manager_2",
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796061361,
-        "narHash": "sha256-XmQRYmCd22MpWiwyFtuuDJuar4nennR0AlRgAdznQgQ=",
-        "owner": "0xc000022070",
-        "repo": "zen-browser-flake",
-        "rev": "c7698fe8722342121891fa6a6ac1353264304075",
-        "type": "github"
-      },
-      "original": {
-        "owner": "0xc000022070",
-        "ref": "beta",
-        "repo": "zen-browser-flake",
         "type": "github"
       }
     }
