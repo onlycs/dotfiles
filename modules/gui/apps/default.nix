@@ -48,6 +48,7 @@
     opencode
     opencode-desktop
     opencode-claude-auth
+    kwi
 
     # Internet
     qbittorrent

@@ -12,10 +12,9 @@
     # ../../modules/wm/hyprland/home.nix
     # ../../modules/wm/shell/home.nix
     ../../modules/wm/plasma6/home.nix
-    ../../modules/cli/kitty
     ../../modules/gui/apps
     ../../modules/gui/zed-editor
-    ../../modules/gui/zen-browser
+    ../../modules/gui/librewolf
     # ../../modules/gui/gtk # Plasma themes GTK apps (Breeze) itself
     ../../modules/wm/easyeffects/home.nix
   ];

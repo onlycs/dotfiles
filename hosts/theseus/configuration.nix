@@ -361,6 +361,7 @@
     packages = with pkgs; [
       nerd-fonts.jetbrains-mono
       inter
+      ibm-plex
       noto-fonts
       noto-fonts-cjk-sans
       noto-fonts-color-emoji

@@ -1,0 +1,196 @@
+/* Generated from modules/colors: Firefox design tokens + browser chrome */
+:root {
+  --base:      {{ surface_container_lowest }};
+  --surface:   {{ surface_container_low }};
+  --overlay:   {{ surface_container }};
+  --muted:     {{ surface_container_high }};
+  --text:      {{ on_surface }};
+  --primary:   {{ primary }};
+  --on_primary: {{ on_primary }};
+
+  /* --- Firefox design tokens (menus, panels, settings, buttons) --- */
+  --background-color-canvas: {{ surface_container_lowest }} !important;
+  --background-color-box: {{ surface_container_low }} !important;
+  --background-color-box-info: {{ surface_container }} !important;
+  --background-color-overlay: {{ surface_container_high }} !important;
+  --background-color-list-item-hover: {{ surface_container_high }} !important;
+  --text-color: {{ on_surface }} !important;
+  --text-color-list-item-hover: {{ on_surface }} !important;
+  --text-color-deemphasized: {{ on_surface_variant }} !important;
+  --icon-color: {{ on_surface }} !important;
+  --border-color: {{ outline_variant }} !important;
+  --border-color-deemphasized: {{ surface_container_high }} !important;
+  --border-color-interactive: {{ outline }} !important;
+  --border-color-interactive-hover: {{ on_surface_variant }} !important;
+  --border-color-selected: {{ primary }} !important;
+  --focus-outline-color: {{ primary }} !important;
+  --color-accent-primary: {{ primary }} !important;
+  --color-accent-primary-hover: {{ primary_fixed_dim }} !important;
+  --color-accent-primary-active: {{ primary_fixed_dim }} !important;
+  --color-accent-primary-selected: {{ primary }} !important;
+  --text-color-accent-primary-selected: {{ on_primary }} !important;
+  --link-color: {{ primary }} !important;
+  --link-color-hover: {{ primary_fixed_dim }} !important;
+  --link-color-active: {{ primary_fixed_dim }} !important;
+
+  --button-background-color: {{ surface_container_high }} !important;
+  --button-background-color-hover: {{ surface_container_highest }} !important;
+  --button-background-color-active: {{ surface_container_highest }} !important;
+  --button-text-color: {{ on_surface }} !important;
+  --button-text-color-hover: {{ on_surface }} !important;
+  --button-text-color-active: {{ on_surface }} !important;
+  --button-background-color-primary: {{ primary }} !important;
+  --button-background-color-primary-hover: {{ primary_fixed_dim }} !important;
+  --button-background-color-primary-active: {{ primary_fixed_dim }} !important;
+  --button-text-color-primary: {{ on_primary }} !important;
+  --button-text-color-primary-hover: {{ on_primary }} !important;
+  --button-text-color-primary-active: {{ on_primary }} !important;
+  --button-background-color-ghost-hover: {{ surface_container_high }} !important;
+  --button-background-color-ghost-active: {{ surface_container_highest }} !important;
+
+  --card-background-color: {{ surface_container_low }} !important;
+  --card-border-color: {{ outline_variant }} !important;
+  --table-background-color: {{ surface_container_low }} !important;
+  --table-border-color: {{ outline_variant }} !important;
+  --table-row-background-color-alternate: {{ surface_container }} !important;
+
+  --panel-background-color: {{ surface_container }} !important;
+  --panel-text-color: {{ on_surface }} !important;
+  --panel-border-color: {{ outline_variant }} !important;
+  --panel-separator-color: {{ outline_variant }} !important;
+  --arrowpanel-background: {{ surface_container }} !important;
+  --arrowpanel-color: {{ on_surface }} !important;
+  --arrowpanel-border-color: {{ outline_variant }} !important;
+  --menu-background-color: {{ surface_container }} !important;
+  --menu-color: {{ on_surface }} !important;
+  --menu-border-color: {{ outline_variant }} !important;
+  --menuitem-hover-background-color: {{ surface_container_high }} !important;
+  --panel-item-hover-bgcolor: {{ surface_container_high }} !important;
+  --panel-item-active-bgcolor: {{ surface_container_highest }} !important;
+
+  /* --- Toolbars & tabs --- */
+  --lwt-accent-color: var(--base) !important;
+  --lwt-accent-color-inactive: var(--base) !important;
+  --lwt-text-color: var(--text) !important;
+  --toolbar-bgcolor: var(--base) !important;
+  --toolbar-color: var(--text) !important;
+  --toolbox-bgcolor: var(--base) !important;
+  --toolbox-bgcolor-inactive: var(--base) !important;
+  --toolbox-textcolor: var(--text) !important;
+  --toolbox-textcolor-inactive: var(--text) !important;
+  --toolbarbutton-icon-fill: var(--text) !important;
+  --toolbarbutton-hover-background: var(--muted) !important;
+  --toolbarbutton-active-background: var(--muted) !important;
+  --tabpanel-background-color: var(--base) !important;
+  --chrome-content-separator-color: transparent !important;
+  --tab-selected-bgcolor: var(--overlay) !important;
+  --tab-selected-textcolor: var(--text) !important;
+  --tab-hover-background-color: var(--surface) !important;
+  --tab-selected-shadow: none !important;
+  --sidebar-background-color: var(--base) !important;
+  --sidebar-text-color: var(--text) !important;
+  --sidebar-border-color: transparent !important;
+  --lwt-sidebar-background-color: var(--base) !important;
+  --lwt-sidebar-text-color: var(--text) !important;
+
+  /* --- URL bar: one surface, the results grow out of the field --- */
+  --toolbar-field-background-color: var(--surface) !important;
+  --toolbar-field-background-color-focus: var(--overlay) !important;
+  --toolbar-field-focus-background-color: var(--overlay) !important;
+  --toolbar-field-color: var(--text) !important;
+  --toolbar-field-focus-color: var(--text) !important;
+  --toolbar-field-border-color: transparent !important;
+  --toolbar-field-focus-border-color: transparent !important;
+  --urlbar-box-background-color: var(--muted) !important;
+  --urlbarview-background-color-hover: var(--muted) !important;
+  --urlbarview-background-color-selected: var(--muted) !important;
+  --urlbarview-text-color-selected: var(--text) !important;
+  --urlbarview-text-color-action: var(--primary) !important;
+  --urlbarview-separator-color: var(--muted) !important;
+}
+
+#navigator-toolbox,
+#nav-bar,
+#titlebar,
+#sidebar-main,
+#sidebar-box,
+#sidebar-header,
+#browser {
+  background-color: var(--base) !important;
+  border: none !important;
+}
+
+#sidebar-splitter,
+#sidebar-launcher-splitter {
+  background-color: var(--base) !important;
+  border-color: transparent !important;
+}
+
+#tabbrowser-tabbox {
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* Vertical tabs leave the horizontal tab strip empty; drop it */
+#navigator-toolbox:has(#vertical-tabs #tabbrowser-tabs) #TabsToolbar {
+  visibility: collapse !important;
+}
+
+/* No min/max/close buttons: windows are tiled and closed with Meta+Q */
+.titlebar-buttonbox-container,
+.titlebar-spacer {
+  display: none !important;
+}
+
+/* --- Tabs --- */
+.tab-background[selected] {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.tabbrowser-tab[selected] .tab-icon-image,
+.tabbrowser-tab[selected] .tab-label {
+  color: var(--primary) !important;
+}
+
+/* --- URL bar --- */
+#urlbar-input::selection {
+  background-color: var(--primary) !important;
+  color: var(--on_primary) !important;
+}
+
+#urlbar[open] > .urlbar-background {
+  background-color: var(--overlay) !important;
+  border: 1px solid var(--muted) !important;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.4) !important;
+}
+
+#urlbar[open] .urlbarView,
+#urlbar-results {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.urlbarView-body-inner {
+  border-top-color: var(--muted) !important;
+}
+
+.urlbarView-url,
+.urlbarView-action {
+  color: var(--primary) !important;
+}
+
+.urlbarView-row[selected] .urlbarView-url,
+.urlbarView-row[selected] .urlbarView-action {
+  color: var(--primary) !important;
+}
+
+/* --- Misc --- */
+#permissions-granted-icon {
+  color: var(--text) !important;
+}
+
+#confirmation-hint {
+  color: var(--primary) !important;
+}

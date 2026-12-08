@@ -9,8 +9,8 @@ let
 
   commands = {
     # Apps
-    terminal = h.hotkey "Kitty" "Meta+T" "kitty";
-    browser = h.hotkey "Zen" "Meta+F" "zen-beta";
+    terminal = h.hotkey "Kwi" "Meta+T" "kwi";
+    browser = h.hotkey "LibreWolf" "Meta+F" "librewolf";
     settings = h.hotkey "System Settings" "Meta+I" "systemsettings";
 
     # Utilities
