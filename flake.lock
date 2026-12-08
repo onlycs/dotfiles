@@ -738,11 +738,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796663913,
-        "narHash": "sha256-Eou7qpYJGQyzxTTI+gfLlog2eH3/f8V8Fz0HYIG5bcw=",
+        "lastModified": 1796767610,
+        "narHash": "sha256-l371N8DflNbJiVbFUTrJA8Wc2pKWIlZiL2kSOZQCV2g=",
         "owner": "onlycs",
         "repo": "vibe-kwindle",
-        "rev": "85fad92b3429a0f97eef532ad44bacc149a11b71",
+        "rev": "412626d92dcde09a742899b564483beaa34f295e",
         "type": "github"
       },
       "original": {

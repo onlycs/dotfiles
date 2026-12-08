@@ -17,7 +17,6 @@
   --text-color: {{ on_surface }} !important;
   --text-color-list-item-hover: {{ on_surface }} !important;
   --text-color-deemphasized: {{ on_surface_variant }} !important;
-  --icon-color: {{ on_surface }} !important;
   --border-color: {{ outline_variant }} !important;
   --border-color-deemphasized: {{ surface_container_high }} !important;
   --border-color-interactive: {{ outline }} !important;
@@ -78,7 +77,7 @@
   --toolbox-bgcolor-inactive: var(--base) !important;
   --toolbox-textcolor: var(--text) !important;
   --toolbox-textcolor-inactive: var(--text) !important;
-  --toolbarbutton-icon-fill: var(--text) !important;
+  --toolbarbutton-icon-fill: var(--primary) !important;
   --toolbarbutton-hover-background: var(--muted) !important;
   --toolbarbutton-active-background: var(--muted) !important;
   --tabpanel-background-color: var(--base) !important;
@@ -142,15 +141,48 @@
   display: none !important;
 }
 
+/* --- Navigation controls (icons in the accent color) --- */
+#back-button .toolbarbutton-icon,
+#forward-button .toolbarbutton-icon,
+#reload-button .toolbarbutton-icon,
+#stop-button .toolbarbutton-icon,
+#PanelUI-menu-button .toolbarbutton-icon,
+#unified-extensions-button .toolbarbutton-icon,
+#nav-bar-overflow-button .toolbarbutton-icon,
+#sidebar-button .toolbarbutton-icon {
+  fill: var(--primary) !important;
+  color: var(--primary) !important;
+}
+
+#back-button[disabled] .toolbarbutton-icon,
+#forward-button[disabled] .toolbarbutton-icon {
+  opacity: 0.3 !important;
+}
+
+toolbar .toolbarbutton-1 {
+  &:not([disabled]) {
+    &:is([open], [checked]) > :is(
+    .toolbarbutton-icon,
+    .toolbarbutton-text,
+    .toolbarbutton-badge-stack
+    ) {
+      fill: var(--base);
+    }
+  }
+}
+
+#PanelUI-menu-button[open] .toolbarbutton-icon {
+  fill: var(--primary) !important;
+}
+
 /* --- Tabs --- */
+.tabbrowser-tab[selected] .tab-label {
+  color: var(--primary) !important;
+}
+
 .tab-background[selected] {
   outline: none !important;
   box-shadow: none !important;
-}
-
-.tabbrowser-tab[selected] .tab-icon-image,
-.tabbrowser-tab[selected] .tab-label {
-  color: var(--primary) !important;
 }
 
 /* --- URL bar --- */
@@ -181,14 +213,9 @@
   color: var(--primary) !important;
 }
 
-.urlbarView-row[selected] .urlbarView-url,
-.urlbarView-row[selected] .urlbarView-action {
-  color: var(--primary) !important;
-}
-
 /* --- Misc --- */
 #permissions-granted-icon {
-  color: var(--text) !important;
+  color: var(--base) !important;
 }
 
 #confirmation-hint {
