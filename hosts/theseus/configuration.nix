@@ -120,6 +120,13 @@
   };
   programs.kwindle.enable = true;
   programs.partition-manager.enable = true;
+  # Thunderbird handles mail and calendars; keep only the Akonadi base that
+  # the clock widget's PIM Events reads.
+  programs.kde-pim = {
+    kmail = false;
+    kontact = false;
+    merkuro = false;
+  };
 
   # Firmware updates
   services.fwupd.enable = true;
@@ -309,6 +316,14 @@
   environment.systemPackages = with pkgs; [
     # System Settings > Login Screen (SDDM).
     kdePackages.sddm-kcm
+    # Digital Clock calendar: "PIM Events" plugin. It only reads Akonadi, so
+    # the CalDAV calendars Thunderbird uses are also added there (one-time,
+    # via akonadiconsole) purely to feed the widget.
+    kdePackages.kdepim-addons
+    kdePackages.akonadiconsole
+    # Akonadi's calendar serializer; without it plasmashell can't read the
+    # events ("Item N has no payload") and the widget stays empty.
+    kdePackages.akonadi-calendar
 
     bitwarden-desktop
     inputs.claude-desktop.packages.${pkgs.stdenv.hostPlatform.system}.default

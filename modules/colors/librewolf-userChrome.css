@@ -100,7 +100,10 @@
   --toolbar-field-focus-color: var(--text) !important;
   --toolbar-field-border-color: transparent !important;
   --toolbar-field-focus-border-color: transparent !important;
-  --urlbar-box-background-color: var(--muted) !important;
+  --urlbar-box-background-color: transparent !important;
+  --urlbar-box-background-color-focus: transparent !important;
+  --urlbar-box-background-color-hover: var(--muted) !important;
+  --urlbar-box-background-color-active: var(--muted) !important;
   --urlbarview-background-color-hover: var(--muted) !important;
   --urlbarview-background-color-selected: var(--muted) !important;
   --urlbarview-text-color-selected: var(--text) !important;
